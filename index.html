@@ -328,7 +328,7 @@ h1, h2 { margin: 0; font: 700 32px/1.15 var(--display); letter-spacing: -0.015em
 .bump { animation: bump 0.4s var(--spring); }
 @keyframes bump { 40% { transform: scale(1.07); } }
 /* Steps as releases: version 1 first, then one block at a time. Each card says what the club gets, how long it
-   takes and what our part costs; a small chevron in the gap reads as "then". While one of version 1's steps is open,
+   takes and what it costs; a small chevron in the gap reads as "then". While one of version 1's steps is open,
    its eight steps sit as a strip at the top of the detail. */
 .board.releases { display: block; }
 .rel-row { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -363,7 +363,7 @@ h1, h2 { margin: 0; font: 700 32px/1.15 var(--display); letter-spacing: -0.015em
 .phase-list .ph { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .phase-list .ph span { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* Our part sits under the ceiling; the right card holds the releases after launch and the totals by the audit. */
+/* Our price sits under the ceiling; the right card holds the releases after launch. */
 .ours { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
 .phase-list .sub { margin: 4px 0 2px; font-size: 12px; line-height: 1.4; color: var(--faint); }
 #ppLater .pp-later { border-top: 0; border-bottom: 1px solid var(--line); }
@@ -757,7 +757,7 @@ svg text { pointer-events: none; }
 @media (max-height: 880px) and (min-width: 901px) { .cols.five { margin-top: 20px; } .decide { margin-top: 12px; } }
 @media (max-height: 780px) and (min-width: 901px) { .track.gantt { gap: 4px; padding: 5px; } .lane { height: 24px; } .cols.five { margin-top: 14px; } .cols.five .col span.what { line-height: 1.35; } .dgrid li { min-height: 36px; } .hero.big { width: clamp(120px, 17vh, 150px); } }
 
-/* Releases, simpler: two labels say when, each card says what and what our part costs, and only the step from version 1
+/* Releases, simpler: two labels say when, each card says what it gives and what it costs, and only the step from version 1
    to the rest gets a chevron: after version 1 the order is hers. */
 .rel-groups { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 8px; }
 .rel-groups span { display: flex; align-items: center; gap: 10px; padding: 0 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
@@ -772,19 +772,23 @@ svg text { pointer-events: none; }
   .rel-groups { display: none; }
   .rcard .rk .rw { display: inline; }
 }
-/* Price: the right card leads with version 1 in full, then numbered next releases. */
+/* Price: version 1 as a bill under its ceiling, each later release on its own card, the terms under both. */
 .phase-list h3.sec { font-size: 14.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #ffffff; }
 .phase-list h3.sec.gap { margin-top: 18px; }
-.big.sm { margin: 6px 0 2px; }
-.big.sm b { font-size: 30px; }
-.big.sm span { margin-top: 4px; font-size: 12.5px; }
 .nx-row { align-items: center; }
 .nx-row b { display: flex; align-items: center; gap: 10px; }
 .nx-row .rn { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.14); font-size: 11.5px; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
 .nx-row:hover .rn { background: rgba(255, 255, 255, 0.24); }
-@media (max-height: 780px) and (min-width: 901px) { .big.sm { margin: 4px 0 0; } .big.sm b { font-size: 26px; } .phase-list h3.sec.gap { margin-top: 12px; } #v1Rows .pp, #ppLater .pp { padding-block: 4px; } .ours { margin-top: 12px; padding-top: 10px; } .terms { margin-top: 12px; padding-top: 12px; } }
+@media (max-height: 780px) and (min-width: 901px) { #ppList .pp, #ppLater .pp { padding-block: 4px; } .ours { margin-top: 12px; padding-top: 10px; } }
 /* 1536×864 laptops: a little less air on the team and questions screens, so both fit above the footer. */
 @media (min-height: 821px) and (max-height: 880px) and (min-width: 901px) { .faq summary { padding-block: 10px; } .crew { margin-top: 16px; } .cv { padding: 14px; gap: 8px; } }
+
+/* Price as a bill: the sum closes version 1's list; later releases carry what they give, with the terms under them. */
+.pricebox { max-width: 940px; }
+.pp.tot { padding-top: 10px; }
+.pp.tot b { font-weight: 700; }
+.nx-row .when { padding-left: 32px; }
+@media (max-height: 780px) and (min-width: 901px) { #pane-price .terms { margin-top: 12px; padding-top: 10px; } }
 </style>
 </head>
 <body>
@@ -840,7 +844,7 @@ svg text { pointer-events: none; }
         </div>
         <div class="group">
           <div class="group-h" data-i18n="g.terms">Условия</div>
-          <button type="button" class="nav-item rip" data-pane="price"><span class="icon t-price"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.4V4.6C3 3.7 3.7 3 4.6 3h5.8l7 7-7.2 7.2z" fill="#fff"/><circle cx="7" cy="7" r="1.5" fill="#973c13"/></svg></span><span data-i18n="nav.price">Цена</span><span class="nv" id="nvPrice">$26 000</span></button>
+          <button type="button" class="nav-item rip" data-pane="price"><span class="icon t-price"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.4V4.6C3 3.7 3.7 3 4.6 3h5.8l7 7-7.2 7.2z" fill="#fff"/><circle cx="7" cy="7" r="1.5" fill="#973c13"/></svg></span><span data-i18n="nav.price">Цена</span><span class="nv" id="nvPrice">$43 600</span></button>
           <button type="button" class="nav-item rip" data-pane="rights"><span class="icon t-rights"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="#fff"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span><span data-i18n="nav.rights">Права</span><span class="nv"></span></button>
           <button type="button" class="nav-item rip" data-pane="faq"><span class="icon t-faq"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5H9.5L6 17v-2.5H5A2.5 2.5 0 0 1 2.5 12V6A2.5 2.5 0 0 1 5 3.5z" fill="#fff"/></svg></span><span data-i18n="nav.faq">Вопросы</span><span class="nv" id="nvFaq">10</span></button>
         </div>
@@ -871,7 +875,7 @@ svg text { pointer-events: none; }
           <button type="button" class="ql spot rip" data-pane="steps"><span class="icon t-steps"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V13.5h3.6V10h3.6V6.5h3.6V3H17v14z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.steps">Выпуски</b><span class="qs" id="qsSteps">Запуск, затем 4 выпуска</span></button>
           <button type="button" class="ql spot rip" data-pane="safety"><span class="icon t-safety"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6 2.2v4.6c0 3.9-2.6 6.8-6 8.2-3.4-1.4-6-4.3-6-8.2V4.7z" fill="#fff"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.safety">Надёжность</b><span class="qs" data-i18n="qs.safety">60 попыток — одна выплата</span></button>
           <button type="button" class="ql spot rip" data-pane="team"><span class="icon t-team"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="7" r="3" fill="#fff"/><path d="M2.6 16.6c.5-3 2.5-4.6 4.9-4.6s4.4 1.6 4.9 4.6z" fill="#fff"/><circle cx="14" cy="6.6" r="2.3" fill="#fff" fill-opacity="0.75"/><path d="M13.6 11.4c2.2 0 3.6 1.5 4 4.2h-3.4c-.2-1.7-.8-3.1-1.8-4.1z" fill="#fff" fill-opacity="0.75"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.team">Команда</b><span class="qs" data-i18n="qs.team">Гио, Лука и бэкенд</span></button>
-          <button type="button" class="ql spot rip" data-pane="price"><span class="icon t-price"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.4V4.6C3 3.7 3.7 3 4.6 3h5.8l7 7-7.2 7.2z" fill="#fff"/><circle cx="7" cy="7" r="1.5" fill="#973c13"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.price">Цена</b><span class="qs" id="qsPrice">Наша часть — до $23 200</span></button>
+          <button type="button" class="ql spot rip" data-pane="price"><span class="icon t-price"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.4V4.6C3 3.7 3.7 3 4.6 3h5.8l7 7-7.2 7.2z" fill="#fff"/><circle cx="7" cy="7" r="1.5" fill="#973c13"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.price">Цена</b><span class="qs" id="qsPrice">Наша цена — до $43 600</span></button>
           <button type="button" class="ql spot rip" data-pane="rights"><span class="icon t-rights"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="#fff"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.rights">Права</b><span class="qs" data-i18n="qs.rights">Код и данные — твои</span></button>
           <button type="button" class="ql spot rip" data-pane="faq"><span class="icon t-faq"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5H9.5L6 17v-2.5H5A2.5 2.5 0 0 1 2.5 12V6A2.5 2.5 0 0 1 5 3.5z" fill="#fff"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.faq">Вопросы</b><span class="qs" id="qsFaq">10 коротких ответов</span></button>
         </nav>
@@ -925,7 +929,7 @@ svg text { pointer-events: none; }
 
       <section class="pane" id="pane-steps" hidden>
         <h2 id="stH">Что и когда ты получишь</h2>
-        <p class="lead" data-i18n="st.lead">Первый выпуск — целая смена в клубе. Дальше — по одному выпуску; цены — за нашу часть работы.</p>
+        <p class="lead" data-i18n="st.lead">Первый выпуск — целая смена в клубе. Дальше — по одному выпуску; в каждой цене — вся наша работа, с бэкендом.</p>
         <div class="board stagger" id="board" role="group" aria-label="Выпуски по порядку" data-i18n-aria="st.aria"></div>
         <div class="sdet" id="sdet">
           <div class="sd-in" id="sdIn">
@@ -968,7 +972,7 @@ svg text { pointer-events: none; }
 
       <section class="pane" id="pane-team" hidden>
         <h2 data-i18n="tm.h">Кто что делает</h2>
-        <p class="lead" data-i18n="tm.lead">Мы — дизайн, фронтенд и DevOps, плюс ревью архитектуры. Бэкенд — старший разработчик из нашего круга.</p>
+        <p class="lead" data-i18n="tm.lead">Вся разработка — на нас: дизайн, фронтенд, бэкенд и DevOps. Бэкенд-разработчика из нашего круга нанимаем мы.</p>
         <div class="crew stagger">
           <article class="cv spot">
             <header class="cv-top">
@@ -1005,7 +1009,7 @@ svg text { pointer-events: none; }
               <div class="avatar tbd" aria-hidden="true">?</div>
               <div><div class="cv-name" data-i18n="cv.be.name">Старший бэкенд-разработчик</div><div class="cv-role" data-i18n="cv.be.role">Подберём из нашего круга</div></div>
             </header>
-            <p class="cv-sum" data-i18n="cv.be.sum">На полную ставку с первой недели. Нашего кандидата увидишь с CV до старта и можешь отказаться.</p>
+            <p class="cv-sum" data-i18n="cv.be.sum">С первой недели, на полную ставку и в нашей цене. До старта увидишь его CV и можешь отказаться.</p>
             <p class="cv-noi"><b data-i18n="cv.noi">В NOI</b><span data-i18n="cv.be.noi">Сборка приложения, один путь выплат, правила денег в базе, контракт API. 61–102 дня.</span></p>
             <div>
               <h3 data-i18n="cv.be.h">Кого ищем</h3>
@@ -1020,29 +1024,26 @@ svg text { pointer-events: none; }
       </section>
 
       <section class="pane" id="pane-price" hidden>
-        <h2 data-i18n="pr.h">Наша часть — с потолком</h2>
-        <p class="lead" data-i18n="pr.lead">Слева — наша цена за версию 1, с потолком. Справа — версия 1 целиком, вместе с бэкендом, и цена каждого следующего выпуска.</p>
+        <h2 data-i18n="pr.h">Наша цена — с потолком</h2>
+        <p class="lead" data-i18n="pr.lead">Всю разработку ведём мы — вместе с бэкендом.</p>
         <div class="pricebox">
           <div class="glass spot">
-            <div class="big"><b id="priceBig">$23 200</b><span data-i18n="pr.cap">потолок за нашу часть версии 1 — не вырастет</span></div>
+            <div class="big"><b id="priceBig">$43 600</b><span data-i18n="pr.cap">потолок за версию 1 — не вырастет</span></div>
             <div class="ours phase-list">
-              <h3 data-i18n="pp.h">Наша часть по работам</h3>
+              <h3 data-i18n="pp.h">Из чего складывается</h3>
               <div id="ppList"></div>
-            </div>
-            <div class="terms">
-              <div class="term"><span class="pi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b data-i18n="t1.b">Оплата по шагам</b><span data-i18n="t1.s">Аванс в начале шага, остальное — после проверки.</span></div>
-              <div class="term"><span class="pi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l5.5 2v4.4c0 3.6-2.4 6.3-5.5 7.6-3.1-1.3-5.5-4-5.5-7.6V4.8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 10l1.8 1.8 3.4-3.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b data-i18n="t2.b">Гарантия 3 месяца</b><span data-i18n="t2.s">Ошибки после запуска чиним бесплатно, дальше — по договору.</span></div>
-              <div class="term"><span class="pi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.2V4.5c0-.8.7-1.5 1.5-1.5h5.7l7 7-7.2 7.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.4" fill="#fff"/></svg></span><b data-i18n="t3.b">Риск оценки — наш</b><span data-i18n="t3.s">Задержка бэкенда двигает календарь, но не наши дни и цену.</span></div>
-              <div class="term"><span class="pi"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M6.5 10h7" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span><b data-i18n="t4.b">Не входит в цену</b><span data-i18n="t4.s">Бэкенд, тестирование, серверы, касса R‑Keeper, дорога.</span></div>
             </div>
           </div>
           <div class="glass phase-list spot">
-            <h3 class="sec" data-i18n="v1f.h">Версия 1 целиком</h3>
-            <div class="big sm"><b id="v1Big">≈ $33 100–53 400</b><span data-i18n="v1f.cap">по аудиту: 165–267 человеко-дней</span></div>
-            <div id="v1Rows"></div>
-            <h3 class="sec gap" data-i18n="nx.h">Следующие выпуски — цена каждого</h3>
-            <p class="sub" data-i18n="nx.sub">Наша часть, после версии 1. В потолок не входит.</p>
+            <h3 class="sec" data-i18n="nx.h">После версии 1 — цена каждого выпуска</h3>
+            <p class="sub" data-i18n="nx.sub">Требований ещё нет, поэтому цена — ориентир. В потолок не входит.</p>
             <div id="ppLater"></div>
+            <div class="terms">
+              <div class="term"><span class="pi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b data-i18n="t1.b">Оплата по шагам</b><span data-i18n="t1.s">Аванс в начале шага, остальное — после проверки.</span></div>
+              <div class="term"><span class="pi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l5.5 2v4.4c0 3.6-2.4 6.3-5.5 7.6-3.1-1.3-5.5-4-5.5-7.6V4.8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 10l1.8 1.8 3.4-3.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b data-i18n="t2.b">Гарантия 3 месяца</b><span data-i18n="t2.s">Ошибки после запуска чиним бесплатно, дальше — по договору.</span></div>
+              <div class="term"><span class="pi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.2V4.5c0-.8.7-1.5 1.5-1.5h5.7l7 7-7.2 7.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.4" fill="#fff"/></svg></span><b data-i18n="t3.b">Риск оценки — наш</b><span data-i18n="t3.s">Если работа займёт больше дней, разница — за нами: цена не выше потолка.</span></div>
+              <div class="term"><span class="pi"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M6.5 10h7" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span><b data-i18n="t4.b">Не входит в цену</b><span data-i18n="t4.s">Тестирование (по аудиту 31–49 дней), серверы, касса R‑Keeper, дорога.</span></div>
+            </div>
           </div>
         </div>
       </section>
@@ -1070,11 +1071,11 @@ svg text { pointer-events: none; }
         <h2 data-i18n="fq.h">Коротко о главном</h2>
         <div class="faq">
           <details name="faq"><summary data-i18n="q1">Почему не переписать с нуля?</summary><p data-i18n="a1">Ядро и база — твой главный актив: 94 таблицы, 216 триггеров, 916 проверок проходят трижды без единого сбоя. Воссоздать сделанное, по оценке аудита, — 150–230 человеко-дней опытной команды. Переписать — значит потратить их снова.</p></details>
-          <details name="faq"><summary data-i18n="q2">Что изменилось после аудита?</summary><p data-i18n="a2">Сначала мы оценивали постройку всего с нуля: 2 545 ч и 10 месяцев. Аудит показал, что сервер у тебя есть, а продукта нет. По итоговому отчёту касса R‑Keeper — отдельным этапом, поэтому версия 1 — 165–267 человеко-дней и 3–4,5 месяца, а наша часть — $14 700–23 200. Правила от 10 ноября добавят ещё 25–40 дней, из них экранов — 5–8.</p></details>
-          <details name="faq"><summary data-i18n="q3">Кто будет бэкенд-разработчиком?</summary><p data-i18n="a3">Старший разработчик из нашего круга. До старта увидишь его CV и тестовое задание на твоей логике денег — и можешь отказаться. По аудиту бэкенд версии 1 — 61–102 дня; он считается отдельно от нашей части, а код и документация лежат в твоём репозитории, так что продолжить может любой разработчик.</p></details>
+          <details name="faq"><summary data-i18n="q2">Что изменилось после аудита?</summary><p data-i18n="a2">Сначала мы оценивали постройку всего с нуля: 2 545 ч и 10 месяцев. Аудит показал, что сервер у тебя есть, а продукта нет. По итоговому отчёту касса R‑Keeper — отдельным этапом, поэтому версия 1 — 165–267 человеко-дней и 3–4,5 месяца, а наша цена вместе с бэкендом — $26 900–43 600. Правила от 10 ноября добавят ещё 25–40 дней, из них экранов — 5–8.</p></details>
+          <details name="faq"><summary data-i18n="q3">Кто будет бэкенд-разработчиком?</summary><p data-i18n="a3">Старший разработчик из нашего круга — его нанимаем мы, и он входит в нашу цену. До старта увидишь его CV и тестовое задание на твоей логике денег — и можешь отказаться. По аудиту бэкенд версии 1 — 61–102 дня. Код и документация лежат в твоём репозитории, так что продолжить может любой разработчик.</p></details>
           <details name="faq"><summary data-i18n="q4">Можно дальше работать с ChatGPT и Codex?</summary><p data-i18n="a4">Да — так считает и аудит. Условия: форматирование и автосборка со всеми проверками при каждом изменении; каждую миграцию и изменение денег проверяет человек; шаг принят, когда он работает в приложении и виден с экрана; коммит после каждого шага.</p></details>
           <details name="faq"><summary data-i18n="q5">Как будет с R‑Keeper?</summary><p data-i18n="a5">Ты решила 10 ноября: касса — отдельным этапом, силами профильных специалистов. По аудиту это 7–11 недель и 52–86 человеко-дней; до этого кассир подтверждает оплату вручную, с явной пометкой и сверкой. Документацию, лицензию и тестовую кассу у дилера стоит запросить уже сейчас.</p></details>
-          <details name="faq"><summary data-i18n="q6">Можно быстрее?</summary><p data-i18n="a6">Да: начать с 15 экранов — пульт DJ, ротация, касса и кабинет управляющей — и провести смену целиком на уже написанной логике, как советует аудит. Наша часть меньше примерно на 35% (это наша оценка), пилот раньше; согласования, долги и VIP — следующим выпуском.</p></details>
+          <details name="faq"><summary data-i18n="q6">Можно быстрее?</summary><p data-i18n="a6">Да: начать с 15 экранов — пульт DJ, ротация, касса и кабинет управляющей — и провести смену целиком на уже написанной логике, как советует аудит. Экранов меньше на треть, поэтому дизайн и фронтенд дешевле примерно на 35% (это наша оценка), а пилот раньше; согласования, долги и VIP — следующим выпуском.</p></details>
           <details name="faq"><summary data-i18n="q7">Что нужно от тебя на этой неделе?</summary><p data-i18n="a7">Копия кода вне ноутбука — это час работы, а защищает месяцы. Затем — зафиксировать оставшиеся 66 файлов, в том числе миграции 034–040, и передать репозиторий с историей: аудит проверит шесть коммитов 13–15 ноября так же, как архив.</p></details>
           <details name="faq"><summary data-i18n="q8">Кто проводил аудит и насколько он независим?</summary><p data-i18n="a8">Лука, наш партнёр, — говорим об этом прямо. Каждый вывод ссылается на файл, функцию или тест, и его может перепроверить любой разработчик. Хочешь — пригласи второго, независимого эксперта.</p></details>
           <details name="faq"><summary data-i18n="q9">А несколько клубов и продажа NOI?</summary><p data-i18n="a9">Данные клубов уже разделены в самой базе. Готовность к лицензированию — отдельный этап после версии 1: 1,5–2,5 месяца и 30–49 человеко-дней — настройки клуба вместо констант, подключение нового клуба и защищённый вход до второго клуба.</p></details>
@@ -1107,8 +1108,6 @@ const MODS = [{"sec": 0, "s": "p", "f": 0, "v": 1, "n": ["Единая база 
 
 // English copy. The Russian copy is the page's own text, read from the DOM on load.
 const EN = {
- "v1f.cap": "by the audit: 165–267 person-days",
- "v1f.h": "Version 1 in full",
  "pl.load": "Let’s assemble NOI",
  "brand.sub": "Proposal",
  "nav.aria": "Sections",
@@ -1154,14 +1153,13 @@ const EN = {
  "dc6": "Tablets: what the shared tablet and the private rooms do",
  "dc7": "Decided on 10 November: R‑Keeper later, by specialists. Ask the dealer for the docs and a test till now.",
  "dc8": "Access to R‑Keeper, Mango Office and HandFlow",
- "st.lead": "Release 1 is a whole shift in the club. Then one release at a time; prices are for our part of the work.",
+ "st.lead": "Release 1 is a whole shift in the club. Then one release at a time; each price covers all our work, back end included.",
  "st.aria": "Releases in order",
  "sd.prev": "Previous step",
  "sd.next": "Next step",
  "sd.get": "What you get",
  "sd.check": "How you check it",
  "sd.parts": "What’s included",
- "sd.later": "Days across all roles are from the audit’s estimate; our part uses the share of design and screens in version 1 (≈37%), and ≈17% for integrations. There are no requirements yet, so it’s rough; we fix each block’s price before it starts, outside the ceiling.",
  "sd.note": "A demo every two weeks; the next step starts after you’ve checked. Weeks follow the audit’s low estimate.",
  "sf.h": "The database itself guards the money",
  "sf.lead": "Through the app, the audit couldn’t lose or double money or read another club. Five risks get closed first: 9–15 days of work.",
@@ -1185,7 +1183,7 @@ const EN = {
  "rd6": "A request log and alerts",
  "rd7": "A trial shift, then in parallel",
  "tm.h": "Who does what",
- "tm.lead": "We do the design, the front end and DevOps, plus an architecture review. The back end is a senior developer from our own circle.",
+ "tm.lead": "All the development is on us: design, front end, back end and DevOps. We hire the back-end developer from our own circle.",
  "cv.gio.name": "Gio Kheladze",
  "cv.gio.role": "Senior UX designer",
  "cv.gio.sum": "Designs interfaces for complex working systems: HR, government, finance.",
@@ -1212,7 +1210,7 @@ const EN = {
  "sk.motion": "Motion design",
  "cv.be.name": "Senior back-end developer",
  "cv.be.role": "We pick them from our own circle",
- "cv.be.sum": "Full time from week one. You’ll see our candidate’s CV before the start and can say no.",
+ "cv.be.sum": "Full time from week one, and in our price. You’ll see their CV before the start and can say no.",
  "cv.be.noi": "Assembling the app, one payout path, money rules in the database, the API contract. 61–102 days.",
  "cv.be.h": "Who we look for",
  "cv.be.x1b": "Financial systems",
@@ -1223,20 +1221,20 @@ const EN = {
  "cv.be.x3": "A test task on your money logic",
  "r3.b": "Your AI process stays:",
  "r3.s": "ChatGPT and Codex write tests and drafts against the contract, and a person reviews migrations and money.",
- "pr.h": "Our part, with a ceiling",
- "pr.lead": "On the left, our price for version 1, with a ceiling. On the right, version 1 in full with the back end, and the price of each next release.",
- "pr.cap": "ceiling for our part of version 1; it won’t go up",
- "nx.h": "The next releases: the price of each",
- "nx.sub": "Our part, after version 1. Not in the ceiling.",
+ "pr.h": "Our price, with a ceiling",
+ "pr.lead": "We do all the development, back end included.",
+ "pr.cap": "the ceiling for version 1; it won’t go up",
+ "nx.h": "After version 1: the price of each release",
+ "nx.sub": "No requirements yet, so each price is a guide. Not in the ceiling.",
  "t1.b": "Pay per step",
  "t1.s": "A deposit at the start of a step, the rest once you’ve checked it.",
  "t2.b": "A 3-month warranty",
  "t2.s": "We fix defects free after launch, then under a contract.",
  "t3.b": "Estimate risk is ours",
- "t3.s": "A back-end delay moves the calendar, not our days or price.",
+ "t3.s": "If the work takes more days, that’s on us: the price stays within the ceiling.",
  "t4.b": "Not in the price",
- "t4.s": "The back end, testing, servers, the R‑Keeper till, travel.",
- "pp.h": "Our part, by work",
+ "t4.s": "Testing (31–49 days by the audit), servers, the R‑Keeper till, travel.",
+ "pp.h": "What it’s made of",
  "bf.h": "In full, per the audit",
  "rt.h": "Everything we build is yours",
  "rt.lead": "The code, data, design and product rights are yours. We’re a contractor, not a co-owner, and not the only team you depend on.",
@@ -1256,15 +1254,15 @@ const EN = {
  "q1": "Why not rewrite from scratch?",
  "a1": "The core and the database are your main asset: 94 tables, 216 triggers, and 916 checks that pass three times without a single failure. The audit puts recreating what exists at 150–230 person-days of an experienced team. A rewrite would spend that again.",
  "q2": "What changed after the audit?",
- "a2": "At first we estimated building everything from scratch: 2,545 h and 10 months. The audit showed you have a server but no product. In the final report the R‑Keeper till is a separate stage, so version 1 is 165–267 person-days and 3–4.5 months, and our part is $14.7–23.2k. The rules of 10 November add another 25–40 days, 5–8 of them screens.",
+ "a2": "At first we estimated building everything from scratch: 2,545 h and 10 months. The audit showed you have a server but no product. In the final report the R‑Keeper till is a separate stage, so version 1 is 165–267 person-days and 3–4.5 months, and our price, back end included, is $26.9–43.6k. The rules of 10 November add another 25–40 days, 5–8 of them screens.",
  "q3": "Who will the back-end developer be?",
- "a3": "A senior developer from our circle. Before the start you’ll see their CV and a test task on your money logic, and you can say no. The audit puts the version 1 back end at 61–102 days; it’s priced apart from our part, and the code and docs sit in your repository, so any developer can carry on.",
+ "a3": "A senior developer from our circle: we hire them, and they’re in our price. Before the start you’ll see their CV and a test task on your money logic, and you can say no. The audit puts the version 1 back end at 61–102 days. The code and docs sit in your repository, so any developer can carry on.",
  "q4": "Can I keep working with ChatGPT and Codex?",
  "a4": "Yes, and the audit agrees. The conditions: formatting and a full build with every check on each change; a person reviews every migration and money change; a step counts as done when it works in the app and shows on screen; a commit after every step.",
  "q5": "What about R‑Keeper?",
  "a5": "You decided on 10 November: the till is a separate stage, done by specialists. The audit puts it at 7–11 weeks and 52–86 person-days; until then the cashier confirms payment by hand, clearly marked and reconciled. It’s worth asking the dealer for the docs, licence and a test till now.",
  "q6": "Can we go faster?",
- "a6": "Yes: start with 15 screens (the DJ console, rotation, the cash desk and the manager’s workspace) and run a whole shift on the logic that already exists, as the audit advises. Our part shrinks by about 35% (our estimate) and the pilot comes sooner; approvals, debts and VIP come in the next release.",
+ "a6": "Yes: start with 15 screens (the DJ console, rotation, the cash desk and the manager’s workspace) and run a whole shift on the logic that already exists, as the audit advises. A third fewer screens makes the design and front end about 35% cheaper (our estimate), and the pilot comes sooner; approvals, debts and VIP come in the next release.",
  "q7": "What do you need from me this week?",
  "a7": "A copy of the code off the laptop: an hour of work that protects months. Then commit the remaining 66 files, including migrations 034–040, and share the repository with its history, so the audit can check the six commits of 13–15 November the way it checked the archive.",
  "q8": "Who ran the audit, and how independent is it?",
@@ -1285,7 +1283,7 @@ const onPane = f => paneListeners.push(f);
 
 const ruPlural = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; return f[a > 10 && a < 20 ? 2 : b === 1 ? 0 : b >= 2 && b <= 4 ? 1 : 2]; };
 const fmtNum = (v, lang) => Math.round(v).toLocaleString(lang === 'en' ? 'en-US' : 'ru-RU');
-// Money: $16 400 in Russian; $16.4k in English. A range shares the sign and the unit: $16 400–26 000, $16.4–26k.
+// Money: $43 600 in Russian; $43.6k in English. A range shares the sign and the unit: $26 900–43 600, $26.9–43.6k.
 const kUsd = v => { const k = Math.round(v / 100) / 10; return String(k); };
 const usd = (v, lang) => (lang === 'en' ? '$' + kUsd(v) + 'k' : '$' + fmtNum(Math.round(v / 100) * 100, lang));
 const usdRange = (lo, hi, lang) => (lang === 'en' ? '$' + kUsd(lo) + '–' + kUsd(hi) + 'k' : '$' + fmtNum(Math.round(lo / 100) * 100, lang) + '–' + fmtNum(Math.round(hi / 100) * 100, lang));
@@ -1293,13 +1291,10 @@ const dnum = (x, lang) => (lang === 'en' ? String(x) : String(x).replace('.', ',
 const days = (d, lang) => dnum(d[0], lang) + '–' + dnum(d[1], lang) + (lang === 'en' ? ' days' : ' дн.');
 const weeksLabel = (w, lang, long) => (lang === 'en' ? (long ? (w[0] === w[1] ? 'week ' : 'weeks ') : 'wk ') : 'нед. ') + (w[0] === w[1] ? w[0] : w[0] + '–' + w[1]);
 
-// Our part, in person-days [low, high], as the audit estimates it; a day is 8 hours at $25.
+// Our price for version 1, in person-days [low, high] as the audit estimates them: every role but testing, since we hire
+// the back-end developer too. A day is 8 hours at $25.
 const DAY_RATE = 200;
-// The audit's back-end days for version 1, and its whole vision for one club with every role (version 1 165–267 plus
-// about 410–665 after it). Both are priced at the same day rate: a rough guide, not part of our ceiling.
-const BE_D = [61, 102];
-const ALL_D = [575, 930];
-const OUR = [{"name": ["Дизайн", "Design"], "who": ["Гио", "Gio"], "d": [15, 25], "what": ["знакомство, дизайн-система, все экраны", "discovery, the design system, every screen"]}, {"name": ["Фронтенд", "Front end"], "who": ["Лука", "Luka"], "d": [46, 72], "what": ["каркас, экраны ролей, пилот", "foundation, role screens, pilot"]}, {"name": ["DevOps и ревью", "DevOps and review"], "who": ["Лука", "Luka"], "d": [12.5, 19], "what": ["сервер, копии, наблюдение, ревью", "server, backups, monitoring, review"]}];
+const OUR = [{"name": ["Дизайн", "Design"], "who": ["Гио", "Gio"], "d": [15, 25], "what": ["знакомство, дизайн-система, все экраны", "discovery, the design system, every screen"]}, {"name": ["Фронтенд", "Front end"], "who": ["Лука", "Luka"], "d": [46, 72], "what": ["каркас, экраны ролей, пилот", "foundation, role screens, pilot"]}, {"name": ["Бэкенд", "Back end"], "who": ["Старший разработчик", "Senior developer"], "d": [61, 102], "what": ["логика денег, API", "money logic, the API"]}, {"name": ["DevOps и ревью", "DevOps and review"], "who": ["Лука", "Luka"], "d": [12.5, 19], "what": ["сервер, копии, наблюдение, ревью", "server, backups, monitoring, review"]}];
 const OUR_D = [OUR.reduce((a, x) => a + x.d[0], 0), OUR.reduce((a, x) => a + x.d[1], 0)];
 // The whole of version 1, split as her brief asks: fix the current problems, complete the MVP, prepare for production.
 const V1 = [{"name": ["Исправить текущие проблемы", "Fix the current problems"], "d": [45, 75], "what": ["сберечь, собрать, один путь выплат, закрыть риски", "save, assemble, one payout path, close the risks"]}, {"name": ["Довести версию 1", "Complete version 1"], "d": [102, 162], "what": ["экраны для смены, ручная оплата, кассовая смена", "shift screens, manual payment, the cash shift"]}, {"name": ["Подготовить к работе", "Prepare for production"], "d": [18, 30], "what": ["сервер, копии, наблюдение, пробные смены", "server, backups, monitoring, trial shifts"]}];
@@ -1311,10 +1306,10 @@ const STAGES = [{"n": 0, "w": [1, 1], "dur": ["1 нед.", "1 week"], "name": ["
 // Our steps, in three groups, each ending in something she can open and check. Days: Gio on design, Luka on the front end.
 const GROUPS = [["Основа", "Foundation"], ["Экраны", "Screens"], ["Запуск", "Launch"]];
 const STEPS = [{"g": 0, "w": [1, 2], "gio": [2, 3], "luka": [1, 2], "name": ["Знакомство и решения", "Discovery and decisions"], "get": ["Карта ролей и экранов версии 1, согласованная с тобой. Решения 3, 4 и 6 — состав версии 1, вход, планшеты — записаны.", "A map of the roles and screens in version 1, agreed with you. Decisions 3, 4 and 6 (what version 1 holds, sign-in, tablets) written down."], "check": ["Проходим ночь по ролям — от прихода артисток до закрытия смены — и отмечаем, что попадает в первую версию.", "We walk through a night role by role, from performers arriving to closing the shift, and mark what goes into the first version."], "parts": [["Роли и сценарии", "Roles and scenarios"], ["Решения 3, 4 и 6", "Decisions 3, 4 and 6"], ["Список экранов версии 1", "Version 1 screen list"]]}, {"g": 0, "w": [2, 5], "gio": [6, 9], "luka": [0, 0], "name": ["Дизайн-система", "Design system"], "get": ["Тёмная тема под свет клуба, крупные кнопки для планшета, таймеры и статусы с одной логикой цвета — в Figma и Storybook.", "A dark theme for club lighting, big buttons for tablets, and timers and statuses with one colour logic, in Figma and Storybook."], "check": ["Смотришь компоненты на планшете и ТВ прямо в клубе, при рабочем свете.", "You look at the components on a tablet and the TV in the club itself, under working light."], "parts": [["Цвета, шрифты, компоненты", "Colours, type, components"], ["Таймеры и статусы", "Timers and statuses"], ["Компьютер · планшет · ТВ", "Computer · tablet · TV"]]}, {"g": 0, "w": [3, 5], "gio": [0, 0], "luka": [8, 12], "name": ["Каркас приложения", "App foundation"], "get": ["Вход, рабочее пространство и «Штат» из твоих коммитов 13–15 ноября — проверены и приняты. Оболочка с ролями и живым обновлением, ошибки — понятным русским текстом.", "Sign-in, the workspace and “Staff” from your 13–15 November commits, checked and accepted. A role-aware shell with live updates, and errors in plain Russian."], "check": ["Входишь под разными ролями. Выключаем сеть — появляется баннер; включаем — данные догоняют сами.", "Sign in as different roles. We turn the network off and a banner appears; we turn it on and the data catches up by itself."], "parts": [["Вход и «Штат»", "Sign-in and “Staff”"], ["Оболочка и навигация", "Shell and navigation"], ["Живое обновление", "Live updates"], ["Контракт API", "The API contract"]]}, {"g": 1, "w": [5, 7], "gio": [2, 4], "luka": [9, 14], "name": ["Сцена", "Stage"], "get": ["Пульт DJ с START, PAUSE, RESUME и NEXT, доска ротации для менеджера, приход и готовность артисток, душ и шоу, табло на ТВ.", "A DJ console with START, PAUSE, RESUME and NEXT, a rotation board for managers, performers’ arrival and readiness, shower and show, and the TV board."], "check": ["Проводим тестовую ночь в обоих режимах сцены — с перерывами, выходом вне очереди и перезапуском сервера.", "We run a test night in both stage modes, with breaks, an out-of-turn set and a server restart."], "parts": [["Пульт DJ", "DJ console"], ["Доска ротации", "Rotation board"], ["Приход и готовность", "Arrival and readiness"], ["Душ и шоу", "Shower and show"], ["Табло на ТВ", "TV board"]]}, {"g": 1, "w": [7, 9], "gio": [2, 4], "luka": [11, 17], "name": ["Касса и деньги", "Cash desk and money"], "get": ["Посиделки, приваты, «Гулять» и «Клетка» с таймерами. Касса с ручным подтверждением оплаты, сдачей наличных и кассовой сменой. Начисления, выплаты, долги.", "Sit-downs, privates, “Gulyat” and “Kletka” with timers. The cash desk with manual payment confirmation, cash handover and a cash shift. Accruals, payouts, debts."], "check": ["Тестовая смена со смешанными оплатами закрывается без расхождений; вторую выплату и выплату без сданных денег система отклоняет.", "A test shift with mixed payments closes with no discrepancies; the system refuses a second payout, or one without the cash handed over."], "parts": [["Услуги и таймеры", "Services and timers"], ["Арт-касса", "Art cash desk"], ["Кассовая смена", "Cash shift"], ["Начисления и выплаты", "Accruals and payouts"], ["Долги", "Debts"], ["Отчёт за смену", "Shift report"]]}, {"g": 1, "w": [9, 11], "gio": [2, 3], "luka": [10, 15], "name": ["Зал и управляющая", "Floor and the manager"], "get": ["Столы для менеджеров, VIP-«Клетка», пост охраны. Кабинет управляющей: смена, персонал, каталог и тарифы, устройства, согласования, уведомления, журнал.", "Tables for managers, “Kletka” VIP, the security post. The manager’s workspace: the shift, staff, the catalogue and tariffs, devices, approvals, alerts, the log."], "check": ["Управляющая открывает и закрывает смену и видит итог ночи на одном экране; охрана отмечает приход, не видя денег.", "The manager opens and closes the shift and sees the night’s result on one screen; security clocks people in without seeing any money."], "parts": [["Столы", "Tables"], ["VIP «Клетка»", "“Kletka” VIP"], ["Пост охраны", "Security post"], ["Кабинет управляющей", "Manager’s workspace"], ["Согласования и уведомления", "Approvals and alerts"], ["Персонал и устройства", "Staff and devices"]]}, {"g": 2, "w": [11, 12], "gio": [0, 0], "luka": [4, 7], "name": ["Смена целиком", "A whole shift"], "get": ["Один сценарий в обычном приложении: приход, ротация, услуга, оплата с ручным подтверждением, выплата — со сквозными проверками «экран — сервер — база».", "One scenario in the real app: arrival, rotation, a service, payment with manual confirmation, a payout, with end-to-end checks from screen to server to database."], "check": ["Проводим целую смену на учебных данных с экранов — без кассы R‑Keeper.", "We run a whole shift on training data from the screens, without the R‑Keeper till."], "parts": [["Сквозные проверки", "End-to-end checks"], ["Учебные данные", "Training data"], ["Ручная сверка", "Manual reconciliation"]]}, {"g": 2, "w": [12, 14], "gio": [1, 2], "luka": [3, 5], "name": ["Пилот в клубе", "Pilot in the club"], "get": ["Пробные смены на учебных данных, затем параллельно с нынешним порядком: мы на связи, исправляем по ходу, проверяем настоящие планшеты и ТВ. Код и Storybook — в твоём репозитории.", "Trial shifts on training data, then in parallel with how the club runs now: we’re on call, fix as we go and check real tablets and the TV. The code and Storybook are in your repository."], "check": ["Сценарии из ТЗ проходят, ночь в клубе — без критических ошибок, и ты подписываешь приёмку.", "The scenarios from your brief pass, a night in the club has no critical errors, and you sign off."], "parts": [["Пробные смены", "Trial shifts"], ["Проверка устройств", "Device checks"], ["Передача", "Handover"]]}];
-// After version 1: the modules her brief asks for that the audit leaves for later, as four blocks of our work, marked «позже».
-// The audit didn't estimate them (licences aside), so the days use its own per-screen rate for version 1 and are a guide.
+// After version 1: the modules her brief asks for that the audit leaves for later, as four releases. `audit` is the sum of
+// the audit's own days for the directions each release covers, every role together (low confidence, so a guide).
 GROUPS.push(['После версии 1', 'After version 1']);
-STEPS.push(...JSON.parse("[{\"g\": 3, \"later\": true, \"w\": null, \"gio\": [6, 11], \"luka\": [21, 33], \"name\": [\"Гости и залы\", \"Guests and halls\"], \"get\": [\"Гости, брони и хостес, схемы залов, источники гостей, лояльность, скидки и депозиты.\", \"Guests, bookings and hostesses, hall maps, guest sources, loyalty, discounts and deposits.\"], \"check\": [\"Бронируешь стол, хостес сажает гостя по схеме; гость с картой получает скидку.\", \"You book a table, the hostess seats the guest from the map, and a guest with a card gets the discount.\"], \"parts\": [[\"Гости и брони\", \"Guests and bookings\"], [\"Хостес\", \"Hostesses\"], [\"Схемы залов\", \"Hall maps\"], [\"Лояльность и депозиты\", \"Loyalty and deposits\"]]}, {\"g\": 3, \"later\": true, \"w\": null, \"gio\": [7, 11], \"luka\": [21, 32], \"name\": [\"Персонал\", \"Staff\"], \"get\": [\"Карточки, условия, графики, замены и отпуска, кастинг, личные кабинеты; на посту охраны — проходы, шкафчики и стафф-зона.\", \"Cards, terms, schedules, swaps and leave, casting, personal accounts; at the security post, passes, lockers and the staff zone.\"], \"check\": [\"Артистка просит замену, менеджер одобряет — график меняется у всех; охрана видит, кто в стафф-зоне.\", \"A performer asks for a swap, the manager approves, and the schedule changes for everyone; security sees who is in the staff zone.\"], \"parts\": [[\"Карточки и условия\", \"Cards and terms\"], [\"Графики и отпуска\", \"Schedules and leave\"], [\"Кастинг\", \"Casting\"], [\"Пост охраны\", \"Security post\"]]}, {\"g\": 3, \"later\": true, \"w\": null, \"gio\": [9, 14], \"luka\": [26, 39], \"name\": [\"Планшеты и службы\", \"Tablets and departments\"], \"get\": [\"Планшеты приватных комнат; на общем планшете — заявки, помощь и перерыв; костюмерная на сервере, салон и ателье.\", \"Private room tablets; requests, help and breaks on the shared tablet; the costume room on the server, the salon and tailoring.\"], \"check\": [\"Артистка сама начинает приват на планшете комнаты и зовёт помощь; костюм выдаётся и возвращается по записи.\", \"A performer starts a private on the room tablet herself and calls for help; a costume goes out and comes back on record.\"], \"parts\": [[\"Приватные комнаты\", \"Private rooms\"], [\"Заявки и помощь\", \"Requests and help\"], [\"Костюмерная\", \"Costume room\"], [\"Салон и ателье\", \"Salon and tailoring\"]]}, {\"g\": 3, \"later\": true, \"w\": null, \"gio\": [7, 12], \"luka\": [23, 38], \"name\": [\"Отчёты и клубы\", \"Reports and clubs\"], \"get\": [\"Отчёты и аналитика, доходы и расходы, выгрузки; барная касса, Mango Office и HandFlow; новые клубы и лицензии.\", \"Reports and analytics, income and expenses, exports; the bar till, Mango Office and HandFlow; new clubs and licences.\"], \"check\": [\"Смотришь месяц по отчётам; звонок открывает карточку гостя; тестовый клуб не видит чужих данных.\", \"You look at a month in the reports; a call opens the guest’s card; a test club can’t see anyone else’s data.\"], \"parts\": [[\"Отчёты и аналитика\", \"Reports and analytics\"], [\"Доходы и расходы\", \"Income and expenses\"], [\"Бар, Mango, HandFlow\", \"Bar, Mango, HandFlow\"], [\"Несколько клубов\", \"Several clubs\"]]}]"));
+STEPS.push(...JSON.parse("[{\"g\": 3, \"later\": true, \"w\": null, \"name\": [\"Гости и залы\", \"Guests and halls\"], \"get\": [\"Гости, брони и хостес, схемы залов, источники гостей, лояльность, скидки и депозиты.\", \"Guests, bookings and hostesses, hall maps, guest sources, loyalty, discounts and deposits.\"], \"check\": [\"Бронируешь стол, хостес сажает гостя по схеме; гость с картой получает скидку.\", \"You book a table, the hostess seats the guest from the map, and a guest with a card gets the discount.\"], \"parts\": [[\"Гости и брони\", \"Guests and bookings\"], [\"Хостес\", \"Hostesses\"], [\"Схемы залов\", \"Hall maps\"], [\"Лояльность и депозиты\", \"Loyalty and deposits\"]], \"audit\": [75, 120]}, {\"g\": 3, \"later\": true, \"w\": null, \"name\": [\"Персонал\", \"Staff\"], \"get\": [\"Карточки, условия, графики, замены и отпуска, кастинг, личные кабинеты; на посту охраны — проходы, шкафчики и стафф-зона.\", \"Cards, terms, schedules, swaps and leave, casting, personal accounts; at the security post, passes, lockers and the staff zone.\"], \"check\": [\"Артистка просит замену, менеджер одобряет — график меняется у всех; охрана видит, кто в стафф-зоне.\", \"A performer asks for a swap, the manager approves, and the schedule changes for everyone; security sees who is in the staff zone.\"], \"parts\": [[\"Карточки и условия\", \"Cards and terms\"], [\"Графики и отпуска\", \"Schedules and leave\"], [\"Кастинг\", \"Casting\"], [\"Пост охраны\", \"Security post\"]], \"audit\": [76, 117]}, {\"g\": 3, \"later\": true, \"w\": null, \"name\": [\"Планшеты и службы\", \"Tablets and departments\"], \"get\": [\"Планшеты приватных комнат; на общем планшете — заявки, помощь и перерыв; костюмерная на сервере, салон и ателье.\", \"Private room tablets; requests, help and breaks on the shared tablet; the costume room on the server, the salon and tailoring.\"], \"check\": [\"Артистка сама начинает приват на планшете комнаты и зовёт помощь; костюм выдаётся и возвращается по записи.\", \"A performer starts a private on the room tablet herself and calls for help; a costume goes out and comes back on record.\"], \"parts\": [[\"Приватные комнаты\", \"Private rooms\"], [\"Заявки и помощь\", \"Requests and help\"], [\"Костюмерная\", \"Costume room\"], [\"Салон и ателье\", \"Salon and tailoring\"]], \"audit\": [94, 147]}, {\"g\": 3, \"later\": true, \"w\": null, \"name\": [\"Отчёты и клубы\", \"Reports and clubs\"], \"get\": [\"Отчёты и аналитика, доходы и расходы, выгрузки; барная касса, Mango Office и HandFlow; новые клубы и лицензии.\", \"Reports and analytics, income and expenses, exports; the bar till, Mango Office and HandFlow; new clubs and licences.\"], \"check\": [\"Смотришь месяц по отчётам; звонок открывает карточку гостя; тестовый клуб не видит чужих данных.\", \"You look at a month in the reports; a call opens the guest’s card; a test club can’t see anyone else’s data.\"], \"parts\": [[\"Отчёты и аналитика\", \"Reports and analytics\"], [\"Доходы и расходы\", \"Income and expenses\"], [\"Бар, Mango, HandFlow\", \"Bar, Mango, HandFlow\"], [\"Несколько клубов\", \"Several clubs\"]], \"audit\": [119, 201]}]"));
 // The releases after version 1, in order, and what each one gives the club. Release 1 is version 1 itself.
 const LATER_K = STEPS.map((x, k) => (x.later ? k : -1)).filter(k => k >= 0);
 const REL_V1 = ['Смена в клубе', 'A shift in the club'];
@@ -1325,8 +1320,9 @@ const REL_VAL = [
   ['Планшеты комнат, заявки, костюмерная, салон и ателье.', 'Room tablets, requests, the costume room, salon and tailoring.'],
   ['Отчёты и расходы, бар, Mango и HandFlow, новые клубы.', 'Reports and expenses, the bar, Mango and HandFlow, new clubs.'],
 ];
-const LATER_D = [0, 1].map(e => STEPS.filter(s => s.later).reduce((a, s) => a + s.gio[e] + s.luka[e], 0));
-const stepDays = s => [s.gio[0] + s.luka[0], s.gio[1] + s.luka[1]];
+// Our share of a later release is what it is in version 1: every role but testing.
+const SHARE = [0, 1].map(e => OUR_D[e] / (OUR_D[e] + QA_D[e]));
+const relDays = s => [0, 1].map(e => s.audit[e] * SHARE[e]);
 const MOD_WORKS = MODS.filter(m => m.s === 'w').length, MOD_AFTER = MODS.filter(m => m.s === 'w' || m.v === 1).length;
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1438,7 +1434,7 @@ function renderSteps(lang) {
   // Two labels say when: version 1 first, then the rest in the order she picks. On a phone each card says it itself.
   const groups = el('div', 'rel-groups');
   groups.append(el('span', null, en ? 'Version 1 · in 3–4.5 months' : 'Версия 1 · через 3–4,5 месяца'), el('span', null, en ? 'Then, in the order you choose' : 'Потом — в порядке, который выберешь ты'));
-  // One card per release: what the club gets, and what our part of it costs.
+  // One card per release: what the club gets, and what it costs.
   const row = el('ol', 'rel-row stagger');
   const card = (n, name, val, when, amt, cap) => {
     const b = el('button', 'rcard rip'), li = el('li'), k = el('span', 'rk'), m = el('span', 'rm');
@@ -1451,7 +1447,7 @@ function renderSteps(lang) {
     return { b, li };
   };
   const r1 = card(1, REL_V1[i], REL_VAL[0][i], en ? 'Version 1 · in 3–4.5 months' : 'Версия 1 · через 3–4,5 месяца',
-    (en ? 'up to ' : 'до ') + usd(OUR_D[1] * DAY_RATE, lang), en ? 'our part, the ceiling' : 'наша часть, потолок');
+    (en ? 'up to ' : 'до ') + usd(OUR_D[1] * DAY_RATE, lang), en ? 'price ceiling' : 'потолок цены');
   r1.b.addEventListener('click', () => pickStep(STEPS[steps.sel] && !STEPS[steps.sel].later ? steps.sel : (steps.lastV1 || 0)));
   steps.v1card = r1.b;
   // Version 1's own steps sit in the detail, as a strip above the chosen step.
@@ -1468,9 +1464,9 @@ function renderSteps(lang) {
     steps.rows[k] = { b, seg: b, li: r1.li };
   });
   LATER_K.forEach((k, n) => {
-    const d = stepDays(STEPS[k]);
+    const d = relDays(STEPS[k]);
     const r = card(n + 2, STEPS[k].name[i], REL_VAL[n + 1][i], en ? 'After version 1' : 'После версии 1',
-      '≈ ' + usdRange(d[0] * DAY_RATE, d[1] * DAY_RATE, lang), en ? 'our part, a guide' : 'наша часть, ориентир');
+      '≈ ' + usdRange(d[0] * DAY_RATE, d[1] * DAY_RATE, lang), en ? 'a guide' : 'ориентир');
     r.b.addEventListener('click', () => pickStep(k));
     steps.rows[k] = { b: r.b, seg: r.b, li: r.li };
   });
@@ -1480,7 +1476,7 @@ function renderSteps(lang) {
 
 function showStep(animate) {
   const lang = state.lang, i = lang === 'en' ? 1 : 0, en = lang === 'en';
-  const k = steps.sel, s = STEPS[k], d = stepDays(s);
+  const k = steps.sel, s = STEPS[k];
   steps.rows.forEach((r, n) => { r.b.setAttribute('aria-pressed', String(n === k)); r.seg.classList.toggle('on', n === k); });
   // Version 1's card stays lit while one of its steps is open, and its steps show as pills above the detail.
   if (!s.later) steps.lastV1 = k;
@@ -1494,7 +1490,8 @@ function showStep(animate) {
   setText('sdMeta', s.later ? (en ? 'After version 1 · no requirements yet, so the price is a guide' : 'После версии 1 · требований ещё нет, поэтому цена — ориентир')
     : (en ? 'Step ' : 'Шаг ') + (k + 1) + (en ? ' of ' : ' из ') + n1 + ' · ' + weeksLabel(s.w, lang, true));
   document.querySelector('#sdet .sd-note').hidden = !!s.later;
-  document.getElementById('sdStats').replaceChildren(el('span', null, '≈ ' + usdRange(d[0] * DAY_RATE, d[1] * DAY_RATE, lang) + (en ? ' · our part' : ' · наша часть')));
+  const d = s.later ? relDays(s) : null;
+  document.getElementById('sdStats').replaceChildren(...(d ? [el('span', null, '≈ ' + usdRange(d[0] * DAY_RATE, d[1] * DAY_RATE, lang))] : []));
   setText('sdGet', s.get[i]);
   setText('sdCheck', s.check[i]);
   document.getElementById('sdParts').replaceChildren(...s.parts.map(p => el('span', 'tag', p[i])));
@@ -1553,22 +1550,17 @@ function countRange(id, lo, hi, fmt, animate) {
 function renderPrice(lang) {
   const en = lang === 'en', i = en ? 1 : 0;
   setText('priceBig', usd(OUR_D[1] * DAY_RATE, lang));
+  // Version 1 as a bill: each role, then the sum. The ceiling above is the sum's top end.
   priceRows('ppList', OUR.map(r => ({ name: r.name[i], amt: usdRange(r.d[0] * DAY_RATE, r.d[1] * DAY_RATE, lang), when: r.who[i] + ' · ' + days(r.d, lang) + ' · ' + r.what[i] })));
-  // Version 1 in full: our part, the back end and testing, each on its own line at the same day rate. The days are the audit's.
-  const parts = [
-    { name: en ? 'Our part' : 'Наша часть', d: OUR_D, what: en ? 'design, front end, DevOps' : 'дизайн, фронтенд, DevOps' },
-    { name: en ? 'Back end' : 'Бэкенд', d: BE_D, what: en ? 'a senior developer from our circle' : 'старший разработчик из нашего круга' },
-    { name: en ? 'Testing' : 'Тестирование', d: QA_D, what: en ? 'checks at every step and in the pilot' : 'проверки на каждом шаге и в пилоте' },
-  ];
-  const tot = [0, 1].map(e => parts.reduce((a, p) => a + p.d[e], 0));
-  setText('v1Big', '≈ ' + usdRange(tot[0] * DAY_RATE, tot[1] * DAY_RATE, lang));
-  priceRows('v1Rows', parts.map(p => ({ name: p.name, amt: usdRange(p.d[0] * DAY_RATE, p.d[1] * DAY_RATE, lang), when: days(p.d, lang) + ' · ' + p.what })));
-  // The next releases: our part of each, numbered as in Releases; a click opens it there. No sum: each is priced on its own.
+  const tot = el('div', 'pp tot');
+  tot.append(el('b', null, (en ? 'In all · ' : 'Всего · ') + days(OUR_D, lang)), el('span', 'amt', usdRange(OUR_D[0] * DAY_RATE, OUR_D[1] * DAY_RATE, lang)));
+  document.getElementById('ppList').append(tot);
+  // After version 1: each release on its own, numbered as in Releases, with what it gives; a click opens it there. No sum.
   document.getElementById('ppLater').replaceChildren(...LATER_K.map((k, n) => {
-    const x = STEPS[k], d = stepDays(x), row = el('button', 'pp pp-later nx-row rip'), nm = el('b');
+    const x = STEPS[k], d = relDays(x), row = el('button', 'pp pp-later nx-row rip'), nm = el('b');
     row.type = 'button';
     nm.append(el('i', 'rn', String(n + 2)), x.name[i]);
-    row.append(nm, el('span', 'amt', '≈ ' + usdRange(d[0] * DAY_RATE, d[1] * DAY_RATE, lang)));
+    row.append(nm, el('span', 'amt', '≈ ' + usdRange(d[0] * DAY_RATE, d[1] * DAY_RATE, lang)), el('span', 'when', REL_VAL[n + 1][i]));
     row.addEventListener('click', () => { showPane('steps', 1); pickStep(k); });
     return row;
   }));
@@ -1622,7 +1614,7 @@ function renderNumbers(lang) {
   setText('nvFaq', String(nq));
   setText('qsScope', en ? MOD_WORKS + ' work now → ' + MOD_AFTER + ' in version 1' : MOD_WORKS + ' ' + ruPlural(MOD_WORKS, ['работает', 'работают', 'работают']) + ' → ' + MOD_AFTER + ' в версии 1');
   setText('qsPlan', en ? 'Version 1 in 3–4.5 months' : 'Версия 1 через 3–4,5 мес.');
-  setText('qsPrice', (en ? 'Our part: up to ' : 'Наша часть — до ') + usd(OUR_D[1] * DAY_RATE, lang));
+  setText('qsPrice', (en ? 'Our price: up to ' : 'Наша цена — до ') + usd(OUR_D[1] * DAY_RATE, lang));
   setText('qsFaq', en ? nq + ' short answers' : nq + ' ' + ruPlural(nq, ['короткий ответ', 'коротких ответа', 'коротких ответов']));
   renderPlan(lang);
   renderSteps(lang);
