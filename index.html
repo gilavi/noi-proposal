@@ -293,11 +293,10 @@ h1, h2 { margin: 0; font: 700 32px/1.15 var(--display); letter-spacing: -0.015em
 .cv-top { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 14px; align-items: start; }
 .avatar { position: relative; width: 60px; height: 60px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18), 0 10px 24px rgba(0, 0, 0, 0.3); transition: box-shadow 0.3s ease, transform 0.45s var(--spring); }
 .cv:hover .avatar { transform: scale(1.07) rotate(-3deg); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55), 0 10px 24px rgba(0, 0, 0, 0.3); }
-.avatar svg { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.avatar svg, .avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.avatar img { object-fit: cover; }
 .avatar.tbd { display: grid; place-items: center; background: rgba(255, 255, 255, 0.06); box-shadow: none; border: 1.5px dashed rgba(255, 255, 255, 0.55); font: 700 24px/1 var(--display); color: rgba(255, 255, 255, 0.85); }
 .cv:hover .avatar.tbd { box-shadow: none; border-color: #ffffff; }
-/* The photo label is a badge centred on the avatar's ring, clear of the silhouette. */
-.ph-tag { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); padding: 1px 6px; border-radius: 999px; background: rgba(22, 16, 54, 0.94); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.22); font-size: 8.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
 .cv-name { font: 700 19px/1.2 var(--display); }
 .cv-role { margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--ink-2); text-wrap: balance; }
 .cv-sum { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
@@ -324,29 +323,53 @@ h1, h2 { margin: 0; font: 700 32px/1.15 var(--display); letter-spacing: -0.015em
 .glass { border-radius: 18px; padding: 20px 22px; background: rgba(0, 0, 0, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
 .big b { display: block; font: 800 44px/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .big span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
-.calc { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; color: var(--ink-2); }
 .row output, .row strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-.after strong { display: inline-block; font: 700 26px/1.1 var(--display); }
 .bump { animation: bump 0.4s var(--spring); }
 @keyframes bump { 40% { transform: scale(1.07); } }
-.save { text-align: right; font-size: 13px; color: #c8f7d9; font-variant-numeric: tabular-nums; }
-.range { --p: 50%; -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 2px 0 0; background: transparent; cursor: pointer; }
-.range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ffffff var(--p), rgba(255, 255, 255, 0.2) var(--p)); }
-.range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(255, 255, 255, 0.2); transition: transform 0.3s var(--spring), box-shadow 0.25s ease; }
-.range:hover::-webkit-slider-thumb { transform: scale(1.15); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 6px rgba(255, 255, 255, 0.18); }
-.range:active::-webkit-slider-thumb { transform: scale(1.25); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 9px rgba(255, 255, 255, 0.2); }
-.range::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); }
-.range::-moz-range-progress { height: 6px; border-radius: 3px; background: #ffffff; }
-.range::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
-.range:focus-visible { outline: 2px solid #ffffff; outline-offset: 4px; border-radius: 4px; }
-/* Each label sits exactly under the thumb's centre for its value: the 20px thumb travels from 10px to 10px short of the end. */
-.ticks5 { position: relative; height: 15px; font-size: 11.5px; line-height: 15px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.ticks5 span { position: absolute; top: 0; left: calc(10px + (100% - 20px) * var(--t)); transform: translateX(-50%); white-space: nowrap; transition: color 0.2s ease, transform 0.3s var(--spring); }
-.ticks5 span.on { color: #ffffff; font-weight: 700; transform: translateX(-50%) scale(1.12); }
-.ticks5 span:first-child { left: 0; transform: none; transform-origin: left center; }
-.ticks5 span:last-child { left: auto; right: 0; transform: none; transform-origin: right center; }
-.ticks5 span:first-child.on, .ticks5 span:last-child.on { transform: scale(1.12); }
+/* Steps as releases: version 1 first, then one block at a time. Each card says what the club gets, how long it
+   takes and what our part costs; a small chevron in the gap reads as "then". While one of version 1's steps is open,
+   its eight steps sit as a strip at the top of the detail. */
+.board.releases { display: block; }
+.rel-row { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(4, minmax(0, 1fr)); gap: 16px; }
+.rel-row > li { position: relative; display: flex; min-width: 0; }
+.rel-row > li.sd-li { display: block; }
+.rel-row > li:not(:first-child):not(.sd-li)::before { content: ""; position: absolute; left: -9px; top: 50%; width: 6px; height: 6px; border-top: 1.75px solid rgba(255, 255, 255, 0.5); border-right: 1.75px solid rgba(255, 255, 255, 0.5); transform: translate(-50%, -50%) rotate(45deg); }
+.rcard { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 0; border-radius: 20px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); color: #ffffff; font: inherit; text-align: left; cursor: pointer; transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+.rcard:hover { background: rgba(255, 255, 255, 0.11); }
+.rcard:active { transform: scale(0.98); transition-duration: 0.12s; }
+.rcard[aria-pressed="true"] { background: rgba(255, 255, 255, 0.17); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
+.rcard:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.rcard .rk { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.rcard .rk i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.14); color: #ffffff; font-size: 11.5px; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; transition: background 0.2s ease, color 0.2s ease; }
+.rcard[aria-pressed="true"] .rk i { background: #ffffff; color: #6a1742; }
+.rcard > b { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.rcard .rv { flex: 1; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.rcard .rm { display: grid; gap: 1px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rcard .rm strong { font-size: 13.5px; font-weight: 700; color: #ffffff; white-space: nowrap; }
+.sd-steps { grid-column: 1 / -1; display: flex; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.sd-steps[hidden] { display: none; }
+/* Each step takes the room its name needs: a long word never gets cut, and names wrap to a second line instead. */
+.sd-steps .srow { flex: 1 1 auto; width: auto; min-width: min-content; grid-template-columns: 22px auto; gap: 7px; padding: 5px 9px 5px 5px; border-radius: 14px; }
+.sd-steps .srow .snm { min-width: min-content; overflow: visible; white-space: normal; text-overflow: clip; font-size: 12px; line-height: 1.25; }
+.sd-steps .srow .sw { display: none; }
+@media (max-width: 900px) {
+  .rel-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .rel-row > li:not(:first-child):not(.sd-li)::before { left: 50%; top: -7px; transform: translate(-50%, -50%) rotate(135deg); }
+  .sd-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sd-steps .srow { width: 100%; }
+}
+@media (max-height: 820px) and (min-width: 901px) { .rcard { padding: 10px 12px; gap: 5px; } .rcard .rv { font-size: 12px; line-height: 1.35; } }
+.phase-list .ph { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.phase-list .ph span { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Our part sits under the ceiling; the right card holds the releases after launch and the totals by the audit. */
+.ours { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.phase-list .sub { margin: 4px 0 2px; font-size: 12px; line-height: 1.4; color: var(--faint); }
+#ppLater .pp-later { border-top: 0; border-bottom: 1px solid var(--line); }
+#ppLater .pp-later:last-child { border-bottom: 0; }
+.pp.tot b { font-size: 15px; }
+.pp.tot .amt { font-size: 17px; }
 .phase-list h3.gap { margin-top: 16px; }
 .pp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .pp:last-child { border-bottom: 0; }
@@ -527,6 +550,8 @@ svg text { pointer-events: none; }
 .lane { position: relative; height: 30px; }
 .track.gantt .seg { top: 0; bottom: 0; font-size: 13px; }
 .gate { position: absolute; top: 2px; bottom: 2px; width: 0; border-left: 1.5px dashed rgba(255, 255, 255, 0.75); pointer-events: none; }
+.gate.label-only { border-left: 0; }
+.gate-part { position: absolute; top: -3px; bottom: -3px; width: 0; margin-left: -0.75px; border-left: 1.5px dashed rgba(255, 255, 255, 0.75); pointer-events: none; }
 .gate span { position: absolute; top: calc(100% + 5px); left: 0; transform: translateX(-50%); padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #0b4a46; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .cols.five { margin-top: 30px; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .cols.five .col { padding: 8px 10px; }
@@ -624,8 +649,6 @@ svg text { pointer-events: none; }
   .ai-strip { margin-top: 10px; padding: 6px 14px 6px 6px; font-size: 13px; }
   .glass { padding: 16px 18px; }
   .big b { font-size: 38px; }
-  .calc { margin-top: 14px; padding-top: 14px; }
-  .after strong { font-size: 24px; }
   .terms { margin-top: 14px; padding-top: 12px; gap: 10px 14px; }
   .term span:last-child { font-size: 12px; line-height: 1.4; }
   .pp { padding: 7px 0; }
@@ -718,9 +741,14 @@ svg text { pointer-events: none; }
 @media (max-height: 780px) and (min-width: 901px) { .phase-list .note { display: none; } }
 .pp-later:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; border-radius: 6px; }
 
-/* The final plan: a bar's faint tail reaches the audit's high estimate; the R‑Keeper stage sits apart; the decision
+/* The final plan: each stage sits in a faint capsule that reaches the audit's high estimate, and the solid bar inside
+   it is the likely length. The bars sit above the API-contract line. The R‑Keeper stage sits apart; the decision
    already taken spans two cells. */
-.seg-x { position: absolute; top: 0; bottom: 0; border-radius: 0 12px 12px 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0 6px, rgba(255, 255, 255, 0.06) 6px 12px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); pointer-events: none; }
+.seg-x { position: absolute; top: 0; bottom: 0; border-radius: 12px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); pointer-events: none; transition: background 0.25s ease, box-shadow 0.25s ease; }
+.seg-x.hl { background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.1)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+.track.gantt .seg { z-index: 1; }
+.pane.in-down .seg-x, .pane.in-up .seg-x { animation: fade-x 0.6s var(--out) backwards; }
+@keyframes fade-x { from { opacity: 0; } }
 .cols.five .col.sep { background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
 .cols.five .col.sep b { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .dgrid li.done { grid-column: span 2; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
@@ -811,10 +839,10 @@ svg text { pointer-events: none; }
         <nav class="quick stagger" data-i18n-aria="ql.aria" aria-label="Разделы предложения">
           <button type="button" class="ql spot rip" data-pane="scope"><span class="icon t-scope"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="9" r="5" fill="#fff"/><circle cx="14.5" cy="13.5" r="3" fill="#fff" fill-opacity="0.7"/><circle cx="14.2" cy="5" r="2" fill="#fff" fill-opacity="0.85"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.scope">Твои модули</b><span class="qs" id="qsScope">7 работают → 41 после v1</span></button>
           <button type="button" class="ql spot rip" data-pane="plan"><span class="icon t-plan"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="8" height="3.4" rx="1.7" fill="#fff"/><rect x="6" y="8.3" width="9" height="3.4" rx="1.7" fill="#fff" fill-opacity="0.85"/><rect x="10" y="13.1" width="7.5" height="3.4" rx="1.7" fill="#fff" fill-opacity="0.7"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.plan">План</b><span class="qs" id="qsPlan">Пилот через ≈ 13 нед.</span></button>
-          <button type="button" class="ql spot rip" data-pane="steps"><span class="icon t-steps"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V13.5h3.6V10h3.6V6.5h3.6V3H17v14z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.steps">Шаги</b><span class="qs" id="qsSteps">8 шагов по 2–5 нед.</span></button>
+          <button type="button" class="ql spot rip" data-pane="steps"><span class="icon t-steps"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V13.5h3.6V10h3.6V6.5h3.6V3H17v14z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.steps">Шаги</b><span class="qs" id="qsSteps">Запуск, затем 4 выпуска</span></button>
           <button type="button" class="ql spot rip" data-pane="safety"><span class="icon t-safety"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6 2.2v4.6c0 3.9-2.6 6.8-6 8.2-3.4-1.4-6-4.3-6-8.2V4.7z" fill="#fff"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.safety">Надёжность</b><span class="qs" data-i18n="qs.safety">60 попыток — одна выплата</span></button>
           <button type="button" class="ql spot rip" data-pane="team"><span class="icon t-team"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="7" r="3" fill="#fff"/><path d="M2.6 16.6c.5-3 2.5-4.6 4.9-4.6s4.4 1.6 4.9 4.6z" fill="#fff"/><circle cx="14" cy="6.6" r="2.3" fill="#fff" fill-opacity="0.75"/><path d="M13.6 11.4c2.2 0 3.6 1.5 4 4.2h-3.4c-.2-1.7-.8-3.1-1.8-4.1z" fill="#fff" fill-opacity="0.75"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.team">Команда</b><span class="qs" data-i18n="qs.team">Гио, Лука и бэкенд</span></button>
-          <button type="button" class="ql spot rip" data-pane="price"><span class="icon t-price"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.4V4.6C3 3.7 3.7 3 4.6 3h5.8l7 7-7.2 7.2z" fill="#fff"/><circle cx="7" cy="7" r="1.5" fill="#973c13"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.price">Цена</b><span class="qs" id="qsPrice">Наша часть $16 400–26 000</span></button>
+          <button type="button" class="ql spot rip" data-pane="price"><span class="icon t-price"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.4V4.6C3 3.7 3.7 3 4.6 3h5.8l7 7-7.2 7.2z" fill="#fff"/><circle cx="7" cy="7" r="1.5" fill="#973c13"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.price">Цена</b><span class="qs" id="qsPrice">Наша часть — до $23 200</span></button>
           <button type="button" class="ql spot rip" data-pane="rights"><span class="icon t-rights"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="#fff"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.rights">Права</b><span class="qs" data-i18n="qs.rights">Код и данные — твои</span></button>
           <button type="button" class="ql spot rip" data-pane="faq"><span class="icon t-faq"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5H9.5L6 17v-2.5H5A2.5 2.5 0 0 1 2.5 12V6A2.5 2.5 0 0 1 5 3.5z" fill="#fff"/></svg></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.5M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.faq">Вопросы</b><span class="qs" id="qsFaq">10 коротких ответов</span></button>
         </nav>
@@ -867,9 +895,9 @@ svg text { pointer-events: none; }
       </section>
 
       <section class="pane" id="pane-steps" hidden>
-        <h2 id="stH">8 шагов по 2–5 недель</h2>
-        <p class="lead" data-i18n="st.lead">Демо каждые две недели. Следующий шаг начинаем после твоей проверки.</p>
-        <div class="board stagger" id="board" role="group" aria-label="Шаги по группам" data-i18n-aria="st.aria"></div>
+        <h2 id="stH">Польза — с первого выпуска</h2>
+        <p class="lead" data-i18n="st.lead">Каждый выпуск сразу идёт в работу. Демо — каждые две недели.</p>
+        <div class="board stagger" id="board" role="group" aria-label="Выпуски по порядку" data-i18n-aria="st.aria"></div>
         <div class="sdet" id="sdet">
           <div class="sd-in" id="sdIn">
             <div class="sd-head">
@@ -912,11 +940,11 @@ svg text { pointer-events: none; }
 
       <section class="pane" id="pane-team" hidden>
         <h2 data-i18n="tm.h">Кто что делает</h2>
-        <p class="lead" data-i18n="tm.lead">Мы — дизайн, фронтенд и DevOps, плюс ревью архитектуры. Бэкенд — отдельный старший разработчик: твой или наш.</p>
+        <p class="lead" data-i18n="tm.lead">Мы — дизайн, фронтенд и DevOps, плюс ревью архитектуры. Бэкенд — старший разработчик из нашего круга.</p>
         <div class="crew stagger">
           <article class="cv spot">
             <header class="cv-top">
-              <div class="avatar"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="avG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6cf0"/><stop offset="1" stop-color="#d0569a"/></linearGradient></defs><rect width="128" height="128" fill="url(#avG)"/><circle cx="64" cy="52" r="22" fill="#ffffff" fill-opacity="0.85"/><path d="M22 128c3-26 20-40 42-40s39 14 42 40z" fill="#ffffff" fill-opacity="0.85"/></svg><span class="ph-tag" data-i18n="cv.photo">Фото</span></div>
+              <div class="avatar"><img src="data:image/jpeg;base64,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" alt="" width="60" height="60" decoding="async"></div>
               <div><div class="cv-name" data-i18n="cv.gio.name">Гио Хеладзе</div><div class="cv-role" data-i18n="cv.gio.role">Старший UX-дизайнер</div></div>
             </header>
             <p class="cv-sum" data-i18n="cv.gio.sum">Проектирует интерфейсы для сложных рабочих систем: HR, госсектор, финансы.</p>
@@ -931,7 +959,7 @@ svg text { pointer-events: none; }
           </article>
           <article class="cv spot">
             <header class="cv-top">
-              <div class="avatar"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="avL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fae8a"/><stop offset="1" stop-color="#2a6fd6"/></linearGradient></defs><rect width="128" height="128" fill="url(#avL)"/><circle cx="64" cy="52" r="22" fill="#ffffff" fill-opacity="0.85"/><path d="M22 128c3-26 20-40 42-40s39 14 42 40z" fill="#ffffff" fill-opacity="0.85"/></svg><span class="ph-tag" data-i18n="cv.photo">Фото</span></div>
+              <div class="avatar"><img src="data:image/jpeg;base64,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" alt="" width="60" height="60" decoding="async"></div>
               <div><div class="cv-name" data-i18n="cv.luka.name">Лука Схиладзе</div><div class="cv-role" data-i18n="cv.luka.role">Продуктовый инженер</div></div>
             </header>
             <p class="cv-sum" data-i18n="cv.luka.sum">Провёл аудит твоего кода. Ведёт продукт от идеи до релиза: интерфейс, анимация и код.</p>
@@ -947,7 +975,7 @@ svg text { pointer-events: none; }
           <article class="cv spot">
             <header class="cv-top">
               <div class="avatar tbd" aria-hidden="true">?</div>
-              <div><div class="cv-name" data-i18n="cv.be.name">Старший бэкенд-разработчик</div><div class="cv-role" data-i18n="cv.be.role">Твой или наш — на твой выбор</div></div>
+              <div><div class="cv-name" data-i18n="cv.be.name">Старший бэкенд-разработчик</div><div class="cv-role" data-i18n="cv.be.role">Подберём из нашего круга</div></div>
             </header>
             <p class="cv-sum" data-i18n="cv.be.sum">На полную ставку с первой недели. Нашего кандидата увидишь с CV до старта и можешь отказаться.</p>
             <p class="cv-noi"><b data-i18n="cv.noi">В NOI</b><span data-i18n="cv.be.noi">Сборка приложения, один путь выплат, правила денег в базе, контракт API. 61–102 дня.</span></p>
@@ -965,17 +993,13 @@ svg text { pointer-events: none; }
 
       <section class="pane" id="pane-price" hidden>
         <h2 data-i18n="pr.h">Наша часть — с потолком</h2>
-        <p class="lead" data-i18n="pr.lead">Цена нашей работы — дизайн, фронтенд и DevOps — по дням из оценки аудита. Бэкенд и тестирование — отдельно, когда выберешь людей.</p>
+        <p class="lead" data-i18n="pr.lead">Наша работа — дизайн, фронтенд и DevOps — по дням из оценки аудита. Здесь же — следующие выпуски и итог вместе с бэкендом.</p>
         <div class="pricebox">
           <div class="glass spot">
-            <div class="big"><b id="priceBig">$26 000</b><span data-i18n="pr.cap">потолок за нашу часть версии 1 — не вырастет</span></div>
-            <div class="calc">
-              <div class="row"><label for="screens" data-i18n="calc.label">Экранов в версии 1, по нашему списку</label><output id="screensOut" for="screens">≈ 23</output></div>
-              <input type="range" class="range" id="screens" min="15" max="23" step="1" value="23">
-              <div class="ticks5" id="screensTicks" aria-hidden="true"><span style="--t: 0">15</span><span style="--t: 0.25">17</span><span style="--t: 0.5">19</span><span style="--t: 0.75">21</span><span style="--t: 1">23</span></div>
-              <div class="row after"><span data-i18n="calc.after">Наша цена</span><strong id="priceAfter">≈ $16 400–26 000</strong></div>
-              <div class="save" id="priceSave">полная версия 1</div>
-              <p class="note" data-i18n="calc.note">Быстрый путь — 15 экранов: пульт DJ, ротация, касса и кабинет управляющей. Согласования, долги и VIP — вторым выпуском.</p>
+            <div class="big"><b id="priceBig">$23 200</b><span data-i18n="pr.cap">потолок за нашу часть версии 1 — не вырастет</span></div>
+            <div class="ours phase-list">
+              <h3 data-i18n="pp.h">Наша часть по работам</h3>
+              <div id="ppList"></div>
             </div>
             <div class="terms">
               <div class="term"><span class="pi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b data-i18n="t1.b">Оплата по шагам</b><span data-i18n="t1.s">Аванс в начале шага, остальное — после проверки.</span></div>
@@ -985,12 +1009,11 @@ svg text { pointer-events: none; }
             </div>
           </div>
           <div class="glass phase-list spot">
-            <h3 data-i18n="pp.h">Наша часть по работам</h3>
-            <div id="ppList"></div>
+            <div class="ph"><h3 data-i18n="nx.h">Следующие выпуски</h3><span id="nxSum"></span></div>
+            <p class="sub" data-i18n="nx.sub">Наша часть, после версии 1. Цену каждого выпуска фиксируем перед его стартом — в потолок она не входит.</p>
             <div id="ppLater"></div>
-            <h3 class="gap" data-i18n="bf.h">Вся версия 1 — по аудиту</h3>
+            <h3 class="gap" data-i18n="bf.h">Целиком — по аудиту</h3>
             <div id="bfList"></div>
-            <p class="note" data-i18n="bf.note">Всего 165–267 чел.-дней: бэкенд 61–102, фронтенд 46–72, дизайн 15–25, тестирование 31–49, DevOps 12,5–19.</p>
           </div>
         </div>
       </section>
@@ -1022,7 +1045,7 @@ svg text { pointer-events: none; }
           <details name="faq"><summary data-i18n="q3">Кто будет бэкенд-разработчиком?</summary><p data-i18n="a3">Решать тебе — свой человек или наш. Если наш, представим его с CV и тестовым заданием на твоей логике денег, и ты можешь отказаться. По аудиту бэкенд версии 1 — 61–102 дня; считаем его отдельно от нашей части, чтобы ты не зависела от одного подрядчика.</p></details>
           <details name="faq"><summary data-i18n="q4">Можно дальше работать с ChatGPT и Codex?</summary><p data-i18n="a4">Да — так считает и аудит. Условия: форматирование и автосборка со всеми проверками при каждом изменении; каждую миграцию и изменение денег проверяет человек; шаг принят, когда он работает в приложении и виден с экрана; коммит после каждого шага.</p></details>
           <details name="faq"><summary data-i18n="q5">Как будет с R‑Keeper?</summary><p data-i18n="a5">Ты решила 10 ноября: касса — отдельным этапом, силами профильных специалистов. По аудиту это 7–11 недель и 52–86 человеко-дней; до этого кассир подтверждает оплату вручную, с явной пометкой и сверкой. Документацию, лицензию и тестовую кассу у дилера стоит запросить уже сейчас.</p></details>
-          <details name="faq"><summary data-i18n="q6">Можно быстрее?</summary><p data-i18n="a6">Да: 15 экранов — пульт DJ, ротация, касса и кабинет управляющей — и смена целиком на уже написанной логике, как советует аудит. Наша часть меньше примерно на 35%, пилот раньше; согласования, долги и VIP — вторым выпуском.</p></details>
+          <details name="faq"><summary data-i18n="q6">Можно быстрее?</summary><p data-i18n="a6">Да: 15 экранов — пульт DJ, ротация, касса и кабинет управляющей — и смена целиком на уже написанной логике, как советует аудит. Наша часть меньше примерно на 35%, пилот раньше; согласования, долги и VIP — отдельным выпуском.</p></details>
           <details name="faq"><summary data-i18n="q7">Что нужно от тебя на этой неделе?</summary><p data-i18n="a7">Копия кода вне ноутбука — это час работы, а защищает месяцы. Затем — зафиксировать оставшиеся 66 файлов, в том числе миграции 034–040, и передать репозиторий с историей: аудит проверит шесть коммитов 13–15 ноября так же, как архив.</p></details>
           <details name="faq"><summary data-i18n="q8">Кто проводил аудит и насколько он независим?</summary><p data-i18n="a8">Лука, наш партнёр, — говорим об этом прямо. Каждый вывод ссылается на файл, функцию или тест, и его может перепроверить любой разработчик. Хочешь — пригласи второго, независимого эксперта.</p></details>
           <details name="faq"><summary data-i18n="q9">А несколько клубов и продажа NOI?</summary><p data-i18n="a9">Данные клубов уже разделены в самой базе. Готовность к лицензированию — отдельный этап после версии 1: 1,5–2,5 месяца и 30–49 человеко-дней — настройки клуба вместо констант, подключение нового клуба и защищённый вход до второго клуба.</p></details>
@@ -1100,8 +1123,8 @@ const EN = {
  "dc6": "Tablets: what the shared tablet and the private rooms do",
  "dc7": "Decided on 10 November: R‑Keeper later, by specialists. Ask the dealer for the docs and a test till now.",
  "dc8": "Access to R‑Keeper, Mango Office and HandFlow",
- "st.lead": "A demo every two weeks. We start the next step after you’ve checked the last one.",
- "st.aria": "Steps by group",
+ "st.lead": "Each release goes into use straight away. A demo every two weeks.",
+ "st.aria": "Releases in order",
  "sd.prev": "Previous step",
  "sd.next": "Next step",
  "sd.get": "What you get",
@@ -1131,8 +1154,7 @@ const EN = {
  "rd6": "A request log and alerts",
  "rd7": "A trial shift, then in parallel",
  "tm.h": "Who does what",
- "tm.lead": "We do the design, the front end and DevOps, plus an architecture review. The back end is a separate senior developer: yours or ours.",
- "cv.photo": "Photo",
+ "tm.lead": "We do the design, the front end and DevOps, plus an architecture review. The back end is a senior developer from our own circle.",
  "cv.gio.name": "Gio Kheladze",
  "cv.gio.role": "Senior UX designer",
  "cv.gio.sum": "Designs interfaces for complex working systems: HR, government, finance.",
@@ -1158,7 +1180,7 @@ const EN = {
  "cv.luka.x3": "Supervising editing, sound and motion design",
  "sk.motion": "Motion design",
  "cv.be.name": "Senior back-end developer",
- "cv.be.role": "Yours or ours, your choice",
+ "cv.be.role": "We pick them from our own circle",
  "cv.be.sum": "Full time from week one. You’ll see our candidate’s CV before the start and can say no.",
  "cv.be.noi": "Assembling the app, one payout path, money rules in the database, the API contract. 61–102 days.",
  "cv.be.h": "Who we look for",
@@ -1171,11 +1193,10 @@ const EN = {
  "r3.b": "Your AI process stays:",
  "r3.s": "ChatGPT and Codex write tests and drafts against the contract, and a person reviews migrations and money.",
  "pr.h": "Our part, with a ceiling",
- "pr.lead": "Our work (design, front end, DevOps) is priced by the audit’s days. The back end and testing are priced once you choose the people.",
+ "pr.lead": "Our work (design, front end and DevOps) is priced by the audit’s days. Here too: the next releases, and the total with the back end.",
  "pr.cap": "ceiling for our part of version 1; it won’t go up",
- "calc.label": "Screens in version 1, by our list",
- "calc.after": "Our price",
- "calc.note": "Fast path: 15 screens (DJ console, rotation, cash desk, manager’s workspace); approvals, debts and VIP come second.",
+ "nx.h": "The next releases",
+ "nx.sub": "Our part, after version 1. We fix each release’s price before it starts; it isn’t in the ceiling.",
  "t1.b": "Pay per step",
  "t1.s": "A deposit at the start of a step, the rest once you’ve checked it.",
  "t2.b": "A 3-month warranty",
@@ -1185,8 +1206,7 @@ const EN = {
  "t4.b": "Not in the price",
  "t4.s": "The back end, testing, servers, the R‑Keeper till, travel.",
  "pp.h": "Our part, by work",
- "bf.h": "All of version 1, per the audit",
- "bf.note": "In all 165–267 person-days: back end 61–102, front end 46–72, design 15–25, testing 31–49, DevOps 12.5–19.",
+ "bf.h": "In full, per the audit",
  "rt.h": "Everything we build is yours",
  "rt.lead": "The code, data, design and product rights are yours. We’re a contractor, not a co-owner, and not the only team you depend on.",
  "rt1.b": "Everything in your repository",
@@ -1213,7 +1233,7 @@ const EN = {
  "q5": "What about R‑Keeper?",
  "a5": "You decided on 10 November: the till is a separate stage, done by specialists. The audit puts it at 7–11 weeks and 52–86 person-days; until then the cashier confirms payment by hand, clearly marked and reconciled. It’s worth asking the dealer for the docs, licence and a test till now.",
  "q6": "Can we go faster?",
- "a6": "Yes: 15 screens (the DJ console, rotation, the cash desk and the manager’s workspace) and a whole shift on the logic that already exists, as the audit advises. Our part shrinks by about 35% and the pilot comes sooner; approvals, debts and VIP come in the second release.",
+ "a6": "Yes: 15 screens (the DJ console, rotation, the cash desk and the manager’s workspace) and a whole shift on the logic that already exists, as the audit advises. Our part shrinks by about 35% and the pilot comes sooner; approvals, debts and VIP come in a separate release.",
  "q7": "What do you need from me this week?",
  "a7": "A copy of the code off the laptop: an hour of work that protects months. Then commit the remaining 66 files, including migrations 034–040, and share the repository with its history, so the audit can check the six commits of 13–15 November the way it checked the archive.",
  "q8": "Who ran the audit, and how independent is it?",
@@ -1244,11 +1264,16 @@ const weeksLabel = (w, lang, long) => (lang === 'en' ? (long ? (w[0] === w[1] ? 
 
 // Our part, in person-days [low, high], as the audit estimates it; a day is 8 hours at $25.
 const DAY_RATE = 200;
-const FAST = 0.35;   // the 15-screen fast path cuts our part by about 35% (our estimate)
+// The audit's back-end days for version 1, and its whole vision for one club with every role (version 1 165–267 plus
+// about 410–665 after it). Both are priced at the same day rate: a rough guide, not part of our ceiling.
+const BE_D = [61, 102];
+const ALL_D = [575, 930];
 const OUR = [{"name": ["Дизайн", "Design"], "who": ["Гио", "Gio"], "d": [15, 25], "what": ["знакомство, дизайн-система, все экраны", "discovery, the design system, every screen"]}, {"name": ["Фронтенд", "Front end"], "who": ["Лука", "Luka"], "d": [46, 72], "what": ["каркас, экраны ролей, пилот", "foundation, role screens, pilot"]}, {"name": ["DevOps и ревью", "DevOps and review"], "who": ["Лука", "Luka"], "d": [12.5, 19], "what": ["сервер, копии, наблюдение, ревью", "server, backups, monitoring, review"]}];
 const OUR_D = [OUR.reduce((a, x) => a + x.d[0], 0), OUR.reduce((a, x) => a + x.d[1], 0)];
 // The whole of version 1, split as her brief asks: fix the current problems, complete the MVP, prepare for production.
 const V1 = [{"name": ["Исправить текущие проблемы", "Fix the current problems"], "d": [45, 75], "what": ["сберечь, собрать, один путь выплат, закрыть риски", "save, assemble, one payout path, close the risks"]}, {"name": ["Довести версию 1", "Complete version 1"], "d": [102, 162], "what": ["экраны для смены, ручная оплата, кассовая смена", "shift screens, manual payment, the cash shift"]}, {"name": ["Подготовить к работе", "Prepare for production"], "d": [18, 30], "what": ["сервер, копии, наблюдение, пробные смены", "server, backups, monitoring, trial shifts"]}];
+const V1_D = [V1.reduce((a, x) => a + x.d[0], 0), V1.reduce((a, x) => a + x.d[1], 0)];
+const QA_D = [31, 49];   // the audit's testing days for version 1
 // Five stages over thirteen weeks; the API contract lands at the end of week 5 and gates the screens.
 const WEEKS = 20, GATE = 5;
 const STAGES = [{"n": 0, "w": [1, 1], "dur": ["1 нед.", "1 week"], "name": ["Сберечь", "Save"], "who": ["ты и бэкенд", "you and the back end"], "what": ["Копия кода вне ноутбука, оставшиеся 66 файлов, порядок миграций 034–040.", "A copy of the code off the laptop, the remaining 66 files, the order of migrations 034–040."]}, {"n": 1, "w": [2, 8], "x": 12, "dur": ["7–11 нед.", "7–11 weeks"], "name": ["Собрать и укрепить", "Assemble and harden"], "who": ["бэкенд; Лука проверяет", "back end; Luka reviews"], "what": ["Вся логика — в приложении, один путь выплат, пять рисков закрыты.", "All the logic in the app, one payout path, the five risks closed."]}, {"n": 2, "w": [3, 11], "x": 16, "dur": ["9–14 нед., с 3-й", "9–14 weeks, from week 3"], "name": ["Экраны для смены", "Screens for the shift"], "who": ["Гио и Лука; бэкенд", "Gio and Luka; back end"], "what": ["Управляющая, DJ, ротатор, менеджеры, кассир, охрана, планшет, ТВ.", "The manager, DJ, rotator, floor managers, cashier, security, tablet, TV."]}, {"n": 3, "w": null, "dur": ["отдельно, 7–11 нед.", "separate, 7–11 weeks"], "name": ["Касса R‑Keeper", "R‑Keeper till"], "who": ["специалисты по R‑Keeper", "R‑Keeper specialists"], "what": ["С 10 ноября — после версии 1; до неё оплату подтверждает кассир.", "Since 10 November, after version 1; until then the cashier confirms payment."]}, {"n": 4, "w": [12, 14], "x": 20, "short": ["Запуск", "Launch"], "dur": ["3–4 нед.", "3–4 weeks"], "name": ["Сервер и пробные смены", "Server and trial shifts"], "who": ["все", "everyone"], "what": ["Сервер в России, копии, наблюдение, обучение, пробные смены.", "A server in Russia, backups, monitoring, training, trial shifts."]}];
@@ -1259,6 +1284,16 @@ const STEPS = [{"g": 0, "w": [1, 2], "gio": [2, 3], "luka": [1, 2], "name": ["З
 // The audit didn't estimate them (licences aside), so the days use its own per-screen rate for version 1 and are a guide.
 GROUPS.push(['После версии 1', 'After version 1']);
 STEPS.push(...JSON.parse("[{\"g\": 3, \"later\": true, \"w\": null, \"gio\": [6, 11], \"luka\": [21, 33], \"name\": [\"Гости и залы\", \"Guests and halls\"], \"get\": [\"Гости, брони и хостес, схемы залов, источники гостей, лояльность, скидки и депозиты. По аудиту — 75–120 дней всех ролей.\", \"Guests, bookings and hostesses, hall maps, guest sources, loyalty, discounts and deposits. The audit puts it at 75–120 days across all roles.\"], \"check\": [\"Бронируешь стол, хостес сажает гостя по схеме; гость с картой получает скидку.\", \"You book a table, the hostess seats the guest from the map, and a guest with a card gets the discount.\"], \"parts\": [[\"Гости и брони\", \"Guests and bookings\"], [\"Хостес\", \"Hostesses\"], [\"Схемы залов\", \"Hall maps\"], [\"Лояльность и депозиты\", \"Loyalty and deposits\"]]}, {\"g\": 3, \"later\": true, \"w\": null, \"gio\": [7, 11], \"luka\": [21, 32], \"name\": [\"Персонал\", \"Staff\"], \"get\": [\"Карточки, условия, графики, замены и отпуска, кастинг, личные кабинеты; на посту охраны — проходы, шкафчики и стафф-зона. По аудиту — 76–117 дней всех ролей.\", \"Cards, terms, schedules, swaps and leave, casting, personal accounts; at the security post, passes, lockers and the staff zone. The audit puts it at 76–117 days across all roles.\"], \"check\": [\"Артистка просит замену, менеджер одобряет — график меняется у всех; охрана видит, кто в стафф-зоне.\", \"A performer asks for a swap, the manager approves, and the schedule changes for everyone; security sees who is in the staff zone.\"], \"parts\": [[\"Карточки и условия\", \"Cards and terms\"], [\"Графики и отпуска\", \"Schedules and leave\"], [\"Кастинг\", \"Casting\"], [\"Пост охраны\", \"Security post\"]]}, {\"g\": 3, \"later\": true, \"w\": null, \"gio\": [9, 14], \"luka\": [26, 39], \"name\": [\"Планшеты и службы\", \"Tablets and departments\"], \"get\": [\"Планшеты приватных комнат; на общем планшете — заявки, помощь и перерыв; костюмерная на сервере, салон и ателье. По аудиту — 94–147 дней всех ролей.\", \"Private room tablets; requests, help and breaks on the shared tablet; the costume room on the server, the salon and tailoring. The audit puts it at 94–147 days across all roles.\"], \"check\": [\"Артистка сама начинает приват на планшете комнаты и зовёт помощь; костюм выдаётся и возвращается по записи.\", \"A performer starts a private on the room tablet herself and calls for help; a costume goes out and comes back on record.\"], \"parts\": [[\"Приватные комнаты\", \"Private rooms\"], [\"Заявки и помощь\", \"Requests and help\"], [\"Костюмерная\", \"Costume room\"], [\"Салон и ателье\", \"Salon and tailoring\"]]}, {\"g\": 3, \"later\": true, \"w\": null, \"gio\": [7, 12], \"luka\": [23, 38], \"name\": [\"Отчёты и клубы\", \"Reports and clubs\"], \"get\": [\"Отчёты и аналитика, доходы и расходы, выгрузки; барная касса, Mango Office и HandFlow; новые клубы и лицензии. По аудиту — 119–201 дней всех ролей.\", \"Reports and analytics, income and expenses, exports; the bar till, Mango Office and HandFlow; new clubs and licences. The audit puts it at 119–201 days across all roles.\"], \"check\": [\"Смотришь месяц по отчётам; звонок открывает карточку гостя; тестовый клуб не видит чужих данных.\", \"You look at a month in the reports; a call opens the guest’s card; a test club can’t see anyone else’s data.\"], \"parts\": [[\"Отчёты и аналитика\", \"Reports and analytics\"], [\"Доходы и расходы\", \"Income and expenses\"], [\"Бар, Mango, HandFlow\", \"Bar, Mango, HandFlow\"], [\"Несколько клубов\", \"Several clubs\"]]}]"));
+// The releases after version 1, in order, and what each one gives the club. Release 1 is version 1 itself.
+const LATER_K = STEPS.map((x, k) => (x.later ? k : -1)).filter(k => k >= 0);
+const REL_V1 = ['Смена в клубе', 'A shift in the club'];
+const REL_VAL = [
+  ['Целая смена на экранах: сцена, касса, зал и управляющая. Пилот в клубе.', 'A whole shift on screens: the stage, cash desk, floor and manager. A pilot in the club.'],
+  ['Брони и хостес, схемы залов, лояльность и депозиты.', 'Bookings and hostesses, hall maps, loyalty and deposits.'],
+  ['Условия, графики и замены, кастинг, личные кабинеты.', 'Terms, schedules and swaps, casting, personal accounts.'],
+  ['Планшеты комнат, заявки, костюмерная, салон и ателье.', 'Room tablets, requests, the costume room, salon and tailoring.'],
+  ['Отчёты, доходы и расходы, бар, Mango и HandFlow.', 'Reports, income and expenses, the bar, Mango and HandFlow.'],
+];
 const LATER_D = [0, 1].map(e => STEPS.filter(s => s.later).reduce((a, s) => a + s.gio[e] + s.luka[e], 0));
 const stepDays = s => [s.gio[0] + s.luka[0], s.gio[1] + s.luka[1]];
 const MOD_WORKS = MODS.filter(m => m.s === 'w').length, MOD_AFTER = MODS.filter(m => m.s === 'w' || m.v === 1).length;
@@ -1318,24 +1353,36 @@ function renderPlan(lang) {
     seg.style.left = ((p.w[0] - 1) / WEEKS * 100).toFixed(4) + '%';
     seg.style.width = ((p.w[1] - p.w[0] + 1) / WEEKS * 100).toFixed(4) + '%';
     seg.style.animationDelay = (n * 0.08) + 's';
-    lane.append(seg);
-    // The faint part: how far the stage reaches at the audit's high estimate.
+    // The faint capsule under the bar: from the stage's start to where it reaches at the audit's high estimate.
+    let ext = null;
     if (p.x) {
-      const ext = el('div', 'seg-x');
-      ext.style.left = (p.w[1] / WEEKS * 100).toFixed(4) + '%';
-      ext.style.width = ((p.x - p.w[1]) / WEEKS * 100).toFixed(4) + '%';
+      ext = el('div', 'seg-x');
+      ext.style.left = seg.style.left;
+      ext.style.width = ((p.x - p.w[0] + 1) / WEEKS * 100).toFixed(4) + '%';
+      ext.style.animationDelay = (n * 0.08) + 's';
       lane.append(ext);
     }
+    lane.append(seg);
     track.append(lane);
     // A stage on the chart and its column light up together.
-    const link = on => { seg.classList.toggle('hl', on); col.classList.toggle('hl', on); };
+    const link = on => { seg.classList.toggle('hl', on); col.classList.toggle('hl', on); if (ext) ext.classList.toggle('hl', on); };
     [seg, col].forEach(x => {
       x.addEventListener('mouseenter', () => link(true));
       x.addEventListener('mouseleave', () => link(false));
     });
   });
-  // The API contract: screens are built against it from here on.
-  const gate = el('div', 'gate');
+  // The API contract: screens are built against it from here on. Its dashed line is drawn only in the rows where no bar
+  // crosses it, so it reads as running behind the bars instead of through their names.
+  const lanes = [...track.querySelectorAll('.lane')];
+  STAGES.filter(p => p.w).forEach((p, k) => {
+    if (p.w[0] - 1 < GATE && GATE < p.w[1]) return;
+    const part = el('div', 'gate-part');
+    part.style.left = (GATE / WEEKS * 100).toFixed(4) + '%';
+    if (k === 0) part.style.top = '-4px';
+    if (k === lanes.length - 1) part.style.bottom = '-4px';
+    lanes[k].append(part);
+  });
+  const gate = el('div', 'gate label-only');
   gate.style.left = at(GATE / WEEKS);
   gate.append(el('span', null, lang === 'en' ? 'API contract' : 'контракт API'));
   track.append(gate);
@@ -1347,43 +1394,53 @@ const steps = { sel: 0, rows: [], li: null };
 
 function renderSteps(lang) {
   const i = lang === 'en' ? 1 : 0, en = lang === 'en';
-  const v1 = STEPS.filter(s => !s.later), wk = v1.map(s => s.w[1] - s.w[0] + 1), lo = Math.min(...wk), hi = Math.max(...wk);
-  setText('stH', en ? v1.length + ' steps of ' + lo + '–' + hi + ' weeks' : stepCount(v1.length, lang) + ' по ' + lo + '–' + hi + ' ' + ruPlural(hi, ['неделе', 'недели', 'недель']));
-  setText('qsSteps', en ? v1.length + ' steps of ' + lo + '–' + hi + ' weeks' : stepCount(v1.length, lang) + ' по ' + lo + '–' + hi + ' нед.');
-  setText('nvSteps', String(v1.length));
+  const v1 = STEPS.filter(x => !x.later);
+  setText('stH', en ? 'Useful from the first release' : 'Польза — с первого выпуска');
+  setText('qsSteps', en ? 'Launch, then ' + LATER_K.length + ' releases' : 'Запуск, затем ' + LATER_K.length + ' ' + ruPlural(LATER_K.length, ['выпуск', 'выпуска', 'выпусков']));
+  setText('nvSteps', String(1 + LATER_K.length));
   // The detail may sit inside a list that is about to be rebuilt; park it on the screen first.
   document.getElementById('pane-steps').append(document.getElementById('sdet'));
   const board = document.getElementById('board');
+  board.classList.add('releases');
+  board.classList.remove('stagger');
   board.replaceChildren();
   steps.rows = [];
-  GROUPS.forEach((g, n) => {
-    const mine = STEPS.filter(s => s.g === n);
-    const d = [mine.reduce((a, s) => a + stepDays(s)[0], 0), mine.reduce((a, s) => a + stepDays(s)[1], 0)];
-    const later = mine.length > 0 && mine[0].later;
-    const w = later ? null : [Math.min(...mine.map(s => s.w[0])), Math.max(...mine.map(s => s.w[1]))];
-    const card = el('section', later ? 'sg sg-later' : 'sg'), head = el('div', 'sg-head'), bar = el('div', 'sg-bar'), list = el('ol', 'sg-list');
-    head.append(el('b', null, later ? g[i] : (n + 1) + ' · ' + g[i]), el('span', later ? 'lt' : 'when', later ? (en ? 'later' : 'позже') : weeksLabel(w, lang)),
-      el('span', 'sum', days(d, lang) + ' · ' + usdRange(d[0] * DAY_RATE, d[1] * DAY_RATE, lang)), bar);
-    STEPS.forEach((s, k) => {
-      if (s.g !== n) return;
-      // Each step is also a slice of its group's bar, as wide as its days; a row and its slice light up together.
-      const seg = el('i');
-      seg.style.flexGrow = stepDays(s)[0] + stepDays(s)[1];
-      bar.append(seg);
-      const b = el('button', 'srow rip');
-      b.type = 'button';
-      b.append(el('span', 'sn', String(k + 1)), el('span', 'snm', s.name[i]), el('span', 'sw', s.later ? days(stepDays(s), lang) : weeksLabel(s.w, lang)));
-      b.addEventListener('click', () => pickStep(k));
-      b.addEventListener('mouseenter', () => seg.classList.add('hl'));
-      b.addEventListener('mouseleave', () => seg.classList.remove('hl'));
-      const li = el('li');
-      li.append(b);
-      list.append(li);
-      steps.rows[k] = { b, seg, li };
-    });
-    card.append(head, list);
-    board.append(card);
+  // One card per release, in order: what the club gets, how long it takes and what our part costs.
+  const row = el('ol', 'rel-row stagger');
+  const card = (n, name, val, when, amt) => {
+    const b = el('button', 'rcard rip'), li = el('li'), k = el('span', 'rk'), m = el('span', 'rm');
+    b.type = 'button';
+    k.append(el('i', null, String(n)), el('span', null, (en ? 'Release ' : 'Выпуск ') + n));
+    m.append(el('span', null, when), el('strong', null, amt));
+    b.append(k, el('b', null, name), el('span', 'rv', val), m);
+    li.append(b);
+    row.append(li);
+    return { b, li };
+  };
+  const vw = [Math.min(...v1.map(x => x.w[0])), Math.max(...v1.map(x => x.w[1]))];
+  const r1 = card(1, REL_V1[i], REL_VAL[0][i], weeksLabel(vw, lang) + ' · ' + stepCount(v1.length, lang), (en ? 'up to ' : 'до ') + usd(OUR_D[1] * DAY_RATE, lang));
+  r1.b.addEventListener('click', () => pickStep(STEPS[steps.sel] && !STEPS[steps.sel].later ? steps.sel : (steps.lastV1 || 0)));
+  steps.v1card = r1.b;
+  // Version 1's own steps sit in the detail, as a strip above the chosen step.
+  let pills = document.getElementById('sdSteps');
+  if (!pills) { pills = el('div', 'sd-steps'); pills.id = 'sdSteps'; document.getElementById('sdIn').prepend(pills); }
+  pills.replaceChildren();
+  STEPS.forEach((x, k) => {
+    if (x.later) return;
+    const b = el('button', 'srow rip');
+    b.type = 'button';
+    b.append(el('span', 'sn', String(k + 1)), el('span', 'snm', x.name[i]), el('span', 'sw', weeksLabel(x.w, lang)));
+    b.addEventListener('click', () => pickStep(k));
+    pills.append(b);
+    steps.rows[k] = { b, seg: b, li: r1.li };
   });
+  LATER_K.forEach((k, n) => {
+    const d = stepDays(STEPS[k]);
+    const r = card(n + 2, STEPS[k].name[i], REL_VAL[n + 1][i], days(d, lang), '≈ ' + usdRange(d[0] * DAY_RATE, d[1] * DAY_RATE, lang));
+    r.b.addEventListener('click', () => pickStep(k));
+    steps.rows[k] = { b: r.b, seg: r.b, li: r.li };
+  });
+  board.append(row);
   showStep(false);
 }
 
@@ -1391,11 +1448,16 @@ function showStep(animate) {
   const lang = state.lang, i = lang === 'en' ? 1 : 0, en = lang === 'en';
   const k = steps.sel, s = STEPS[k], d = stepDays(s);
   steps.rows.forEach((r, n) => { r.b.setAttribute('aria-pressed', String(n === k)); r.seg.classList.toggle('on', n === k); });
-  const inGroup = STEPS.filter(x => x.g === s.g), pos = inGroup.indexOf(s) + 1;
-  setText('sdN', String(k + 1));
+  // Version 1's card stays lit while one of its steps is open, and its steps show as pills above the detail.
+  if (!s.later) steps.lastV1 = k;
+  if (steps.v1card) steps.v1card.setAttribute('aria-pressed', String(!s.later));
+  const pills = document.getElementById('sdSteps');
+  if (pills) pills.hidden = !!s.later;
+  const rel = s.later ? LATER_K.indexOf(k) + 2 : 1, n1 = STEPS.filter(x => !x.later).length;
+  setText('sdN', String(s.later ? rel : k + 1));
   setText('sdName', s.name[i]);
-  setText('sdMeta', GROUPS[s.g][i] + ' · ' + (s.later ? (en ? 'after the pilot' : 'после пилота') : weeksLabel(s.w, lang, true)) + ' · '
-    + (s.later ? (en ? 'block ' : 'блок ') : (en ? 'step ' : 'шаг ')) + pos + (en ? ' of ' : ' из ') + inGroup.length);
+  setText('sdMeta', (en ? 'Release ' : 'Выпуск ') + rel + ' · ' + (s.later ? (en ? 'after version 1' : 'после версии 1')
+    : GROUPS[s.g][i] + ' · ' + weeksLabel(s.w, lang, true) + ' · ' + (en ? 'step ' : 'шаг ') + (k + 1) + (en ? ' of ' : ' из ') + n1));
   document.querySelector('#sdet .sd-note:not(.sd-later)').hidden = !!s.later;
   document.querySelector('#sdet .sd-later').hidden = !s.later;
   const who = [];
@@ -1403,7 +1465,7 @@ function showStep(animate) {
   if (s.luka[1]) who.push((en ? 'Luka ' : 'Лука ') + s.luka[0] + '–' + s.luka[1]);
   document.getElementById('sdStats').replaceChildren(...[
     who.join(' · ') + (en ? ' days' : ' дн.'), '≈ ' + usdRange(d[0] * DAY_RATE, d[1] * DAY_RATE, lang)
-  ].map(t => el('span', null, t)), ...(s.later ? [el('span', 'lt', en ? 'later' : 'позже')] : []));
+  ].map(t => el('span', null, t)));
   setText('sdGet', s.get[i]);
   setText('sdCheck', s.check[i]);
   document.getElementById('sdParts').replaceChildren(...s.parts.map(p => el('span', 'tag', p[i])));
@@ -1459,30 +1521,31 @@ function countRange(id, lo, hi, fmt, animate) {
   counters[id] = requestAnimationFrame(tick);
 }
 
-function renderPrice(lang, animate) {
+function renderPrice(lang) {
   const en = lang === 'en', i = en ? 1 : 0;
-  const input = document.getElementById('screens');
-  const n = Number(input.value), min = Number(input.min), max = Number(input.max);
-  // From the full version 1 (≈23 screens on our list) down to the fast path (15 screens), our part shrinks by up to 35%.
-  const k = 1 - FAST * (max - n) / (max - min);
-  input.style.setProperty('--p', ((n - min) / (max - min) * 100) + '%');
-  document.querySelectorAll('#screensTicks span').forEach(s => s.classList.toggle('on', Number(s.textContent) === n));
   setText('priceBig', usd(OUR_D[1] * DAY_RATE, lang));
-  setText('screensOut', n === max ? '≈ ' + n : String(n));
-  countRange('priceAfter', OUR_D[0] * DAY_RATE * k, OUR_D[1] * DAY_RATE * k, (a, b) => '≈ ' + usdRange(a, b, lang), animate);
-  const save = document.getElementById('priceSave');
-  save.textContent = n === max ? (en ? 'the full version 1: every role and device' : 'полная версия 1: все роли и устройства')
-    : (en ? 'fast path: −' : 'быстрый путь: −') + Math.round((1 - k) * 100) + (en ? '% and an earlier pilot' : '% и пилот раньше');
-  if (animate && !REDUCE) replay(document.getElementById('priceAfter'), 'bump');
   priceRows('ppList', OUR.map(r => ({ name: r.name[i], amt: usdRange(r.d[0] * DAY_RATE, r.d[1] * DAY_RATE, lang), when: r.who[i] + ' · ' + days(r.d, lang) + ' · ' + r.what[i] })));
-  const lt = document.getElementById('ppLater'), row = el('button', 'pp pp-later rip'), nm = el('b', null, en ? 'After version 1' : 'После версии 1');
-  row.type = 'button';
-  nm.append(el('span', 'lt', en ? 'later' : 'позже'));
-  row.append(nm, el('span', 'amt', '≈ ' + usdRange(LATER_D[0] * DAY_RATE, LATER_D[1] * DAY_RATE, lang)),
-    el('span', 'when', (en ? '4 blocks · ' : '4 блока · ') + days(LATER_D, lang) + (en ? ' · not in the ceiling' : ' · не входит в потолок')));
-  row.addEventListener('click', () => { showPane('steps', 1); pickStep(STEPS.findIndex(x => x.later)); });
-  lt.replaceChildren(row);
-  priceRows('bfList', V1.map((r, n2) => ({ name: (n2 + 1) + ' · ' + r.name[i], amt: days(r.d, lang), when: r.what[i] })));
+  // After launch: each block after version 1 is a release of its own, priced as our part; a click opens it in the steps.
+  document.getElementById('ppLater').replaceChildren(...LATER_K.map((k, n) => {
+    const x = STEPS[k], d = stepDays(x), row = el('button', 'pp pp-later rip');
+    row.type = 'button';
+    row.append(el('b', null, x.name[i]), el('span', 'amt', '≈ ' + usdRange(d[0] * DAY_RATE, d[1] * DAY_RATE, lang)),
+      el('span', 'when', (en ? 'Release ' : 'Выпуск ') + (n + 2) + ' · ' + days(d, lang)));
+    row.addEventListener('click', () => { showPane('steps', 1); pickStep(k); });
+    return row;
+  }));
+  const later = LATER_K.map(k => stepDays(STEPS[k])), sum = [0, 1].map(e => later.reduce((a, d) => a + d[e], 0));
+  setText('nxSum', (en ? 'in all ≈ ' : 'всего ≈ ') + usdRange(sum[0] * DAY_RATE, sum[1] * DAY_RATE, lang));
+  // In full, by the audit: version 1 with every role, and the whole system for one club. Same day rate; a rough guide.
+  priceRows('bfList', [
+    { name: en ? 'Version 1 in full' : 'Версия 1 целиком', amt: '≈ ' + usdRange(V1_D[0] * DAY_RATE, V1_D[1] * DAY_RATE, lang),
+      when: en ? 'with the back end (' + BE_D[0] + '–' + BE_D[1] + ' days) and testing (' + QA_D[0] + '–' + QA_D[1] + '): ' + V1_D[0] + '–' + V1_D[1] + ' person-days in all'
+        : 'с бэкендом (' + BE_D[0] + '–' + BE_D[1] + ' дн.) и тестированием (' + QA_D[0] + '–' + QA_D[1] + ' дн.) — всего ' + V1_D[0] + '–' + V1_D[1] + ' чел.-дней' },
+    { name: en ? 'The whole CRM/ERP' : 'Вся CRM/ERP', amt: '≈ ' + usdRange(ALL_D[0] * DAY_RATE, ALL_D[1] * DAY_RATE, lang),
+      when: en ? 'the whole vision for one club, every role: about ' + ALL_D[0] + '–' + ALL_D[1] + ' person-days, a rough figure'
+        : 'весь замысел для одного клуба, все роли — около ' + ALL_D[0] + '–' + ALL_D[1] + ' чел.-дней, оценка грубая' },
+  ]);
+  document.querySelectorAll('#bfList .pp').forEach(r => r.classList.add('tot'));
 }
 
 function renderDots() {
@@ -1533,11 +1596,11 @@ function renderNumbers(lang) {
   setText('nvFaq', String(nq));
   setText('qsScope', en ? MOD_WORKS + ' work today → ' + MOD_AFTER + ' after v1' : MOD_WORKS + ' ' + ruPlural(MOD_WORKS, ['работает', 'работают', 'работают']) + ' → ' + MOD_AFTER + ' после версии 1');
   setText('qsPlan', en ? 'Version 1 in 3–4.5 months' : 'Версия 1 через 3–4,5 мес.');
-  setText('qsPrice', (en ? 'Our part: ' : 'Наша часть ') + usdRange(OUR_D[0] * DAY_RATE, OUR_D[1] * DAY_RATE, lang));
+  setText('qsPrice', (en ? 'Our part: up to ' : 'Наша часть — до ') + usd(OUR_D[1] * DAY_RATE, lang));
   setText('qsFaq', en ? nq + ' short answers' : nq + ' ' + ruPlural(nq, ['короткий ответ', 'коротких ответа', 'коротких ответов']));
   renderPlan(lang);
   renderSteps(lang);
-  renderPrice(lang, false);
+  renderPrice(lang);
   renderDots();
   renderFoot();
 }
@@ -1634,17 +1697,18 @@ function canScrollFurther(node, dir) {
     const target = b.dataset.pane;
     showPane(target, PANES.indexOf(target) >= PANES.indexOf(state.pane) ? 1 : -1);
   }));
-  document.getElementById('screens').addEventListener('input', () => renderPrice(state.lang, true));
   document.getElementById('sdPrev').addEventListener('click', () => pickStep(steps.sel - 1));
   document.getElementById('sdNext').addEventListener('click', () => pickStep(steps.sel + 1));
-  // While a step has focus, up and down move through the steps instead of changing screens.
-  document.getElementById('board').addEventListener('keydown', e => {
-    const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
-    const k = steps.rows.findIndex(r => r.b === e.target.closest('.srow'));
-    if (!d || k < 0) return;
+  // While a release card or a step has focus, the arrow keys move along them instead of changing screens.
+  document.getElementById('pane-steps').addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    const pill = e.target.closest('#sdSteps .srow'), card = e.target.closest('#board .rcard');
+    if (!d || (!pill && !card)) return;
     e.preventDefault();
     e.stopPropagation();
-    pickStep(k + d, true);
+    if (pill) { pickStep(steps.rows.findIndex(r => r && r.b === pill) + d, true); return; }
+    const cards = [...document.querySelectorAll('#board .rcard')], c = cards.indexOf(card) + d;
+    if (c >= 0 && c < cards.length) { cards[c].click(); cards[c].focus(); }
   });
   window.matchMedia('(max-width: 900px)').addEventListener('change', placeStep);
   document.getElementById('footBack').addEventListener('click', () => step(-1));

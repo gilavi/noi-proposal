@@ -349,6 +349,11 @@ body.touring .content { padding-bottom: calc(48px + var(--tour-pad, 0px)); }
 .ic-btns .btn svg { width: 15px; height: 15px; }
 .ic-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .ic-keys span { margin-right: 8px; }
+.ic-back { justify-self: start; display: inline-flex; align-items: center; gap: 5px; margin-top: -6px; font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; transition: color 0.2s ease; }
+.ic-back svg { width: 15px; height: 15px; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ic-back:hover { color: var(--ink); }
+.ic-back:hover svg { transform: translateX(-2px); }
+.ic-back:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.85); outline-offset: 3px; border-radius: 6px; }
 kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line-2); border-bottom-width: 2px; font: 700 11px var(--font); color: var(--ink-2); }
 .ic-route { display: grid; align-content: start; gap: 2px; padding: 28px 22px 24px; background: rgba(255, 255, 255, 0.018); border-left: 1px solid var(--line); }
 .ic-route h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 8px 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
@@ -381,6 +386,10 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .btn.offer { position: relative; isolation: isolate; overflow: hidden; border: 0; color: #fff; background: linear-gradient(140deg, #35196a 0%, #74288c 55%, #b5397a 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 10px 26px rgba(116, 40, 140, 0.45); transition: filter 0.15s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .btn.offer::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 40%; z-index: -1; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0)); transform: translateX(-160%) skewX(-18deg); animation: offerShine 5.5s ease-in-out infinite; }
 .btn.offer:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn.back-btn { flex: none; padding-left: 9px; }
+.btn.back-btn svg { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.btn.back-btn:hover svg { transform: translateX(-2px); }
+.btn.back-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.85); outline-offset: 2px; }
 @media (max-width: 760px) {
   .tour-card { left: 10px; right: 10px; top: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: auto; gap: 11px; padding: 13px; border-radius: 22px; }
   .tc-arrow { display: none !important; }
@@ -1961,7 +1970,9 @@ function side(p, activeId) {
     + `<div class="s-foot"><a class="s-all${activeId === 'map' ? ' on' : ''}" href="#map">${ICON['layout-grid']}<span>All screens</span><i>${UNIQUE}</i></a></div>`;
 }
 function topbar(crumb) {
-  $('top').innerHTML = `<button class="btn menu-btn" id="menuBtn" aria-label="Menu">${ICON.menu}</button><div class="crumb">${crumb}</div><span class="grow"></span><span class="club" title="Live: every screen updates at once">Demo Club<span class="club-sh">Shift #310</span></span>` + langSwitch() + tourBtn();
+  // Back to the offer, on every screen: it returns to the part of the offer the visitor came from, in the same language.
+  const back = `<a class="btn offer back-btn" href="${backHref()}" aria-label="${tx(['Back to the offer', 'Вернуться к предложению'])}">${ICON['chevron-left']}<span class="lbl">${tx(['Back to the offer', 'К предложению'])}</span></a>`;
+  $('top').innerHTML = back + `<button class="btn menu-btn" id="menuBtn" aria-label="Menu">${ICON.menu}</button><div class="crumb">${crumb}</div><span class="grow"></span><span class="club" title="Live: every screen updates at once">Demo Club<span class="club-sh">Shift #310</span></span>` + langSwitch() + tourBtn();
 }
 // All screens: one row per product, with its mark, who uses it and on what, and every screen as a chip.
 const PCOLOR = { crm: '#f2a93b', dj: '#a58bf0', tablet: '#e879a6', tv: '#a58bf0', security: '#5aa1f0', cash: '#4cc38a', finance: '#4cc38a', hr: '#5aa1f0', depts: '#e879a6', app: '#a58bf0', admin: '#9aa0aa' };
@@ -2545,7 +2556,9 @@ function introCard() {
     + `<h1 id="introH">${tx(INTRO.h1)}</h1><p>${tx(INTRO.p)}</p>`
     + `<div class="ic-pts">${INTRO.pts.map(([icon, b, t]) => `<div><i>${ICON[icon]}</i><span><b>${tx(b)}</b> ${tx(t)}</span></div>`).join('')}</div>`
     + `<div class="ic-btns"><button class="btn primary big" data-tour="start">${ICON.play}${tx(INTRO.start)}</button><button class="btn big" data-tour="explore">${tx(INTRO.explore)}</button></div>`
-    + `<div class="ic-keys"><kbd>←</kbd><kbd>→</kbd><span>${tx(INTRO.move)}</span><kbd>P</kbd><span>${tx(INTRO.auto)}</span><kbd>Esc</kbd><span>${tx(INTRO.esc)}</span></div></div>`
+    + `<div class="ic-keys"><kbd>←</kbd><kbd>→</kbd><span>${tx(INTRO.move)}</span><kbd>P</kbd><span>${tx(INTRO.auto)}</span><kbd>Esc</kbd><span>${tx(INTRO.esc)}</span></div>`
+    // The intro covers the top bar, so it carries its own quiet way back to the offer (on phones too, where the key hints hide).
+    + `<a class="ic-back" href="${backHref()}">${ICON['chevron-left']}${tx(['Back to the offer', 'Вернуться к предложению'])}</a></div>`
     + `<div class="ic-route"><h2>${tx(INTRO.route)}<span>${tx(INTRO.meta)}</span></h2>`
     + TOUR.map((st, k) => { const p = stopProduct(st); return `<button class="ic-stop" data-tour="startAt" data-i="${k}" style="--c:${stopColor(st)}"><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="t">${ICON[st.icon]}</span><span><b>${tx(st.short)}</b><small>${p ? p.name : tx(TT.all)}</small></span>${ICON['chevron-right']}</button>`; }).join('')
     + '</div></div>';
